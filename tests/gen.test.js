@@ -22,7 +22,12 @@ for(const t of TP)for(let l=1;l<=3;l++)for(let i=0;i<3000;i++){
   if(k==='num'&&!(t=='num'&&p.k==1)){const ok=e.st.some(x=>{const m=x.replace(/[\u00a0\u202f,\s]/g,'').match(/=(\d+)\)?$/);return m&&+m[1]===a});if(!ok)bad('no step = answer: '+e.st.join(' ; '))}
   if(t=='divr'){const n=p.d*p.q+p.r;if(n>99)bad('divr >99');if(p.r>=p.d||p.r<1)bad('rem range');if(p.d>9)bad('divisor >9')}
   if(t=='add'&&(p.a>1000||p.b>1000||(p.o=='+'&&p.a+p.b>1000)))bad('add >1000');
-  if(t=='time'&&(p.k==0||p.k==3)){if(a[0]<1||a[0]>12||a[1]<0||a[1]>59)bad('bad time')}
+  if(t=='time'&&p.k==4){
+    // незалежно: години читаємо з намальованих стрілок, крок рахуємо з перших двох
+    const h=[...txt.matchAll(/x2="([-\d.e]+)" y2="([-\d.e]+)"[^>]*linecap="round"/g)].map(m=>(Math.atan2(m[1]-100,100-m[2])*180/Math.PI+360)%360);if(h.length!==6)bad('hands '+h.length);
+    const q=[0,1,2].map(i=>Math.round(h[2*i]*2)%720),st=(q[1]-q[0]+720)%720;if((q[2]-q[1]+720)%720!==st)bad('uneven series');
+    if((a[0]*60+a[1])%720!==(q[2]+st)%720)bad('series answer');[0,1,2].forEach(i=>{if(Math.round(h[2*i+1]/6)%60!==q[i]%60)bad('minute hand')})}
+  if(t=='time'&&(p.k==0||p.k>=3)){if(a[0]<1||a[0]>12||a[1]<0||a[1]>59)bad('bad time')}
   if(t=='tri'){const c=d.choices(p).map(x=>x[0]);if(!c.includes(a))bad('answer not in choices');if(/undefined|NaN/.test(d.label(a,p)))bad('label');
     // незалежно від генератора: найбільший кут і сторони — з намальованих точок
     const V=[0,1,2].map(i=>[p.pts[2*i],p.pts[2*i+1]]),A=V.map((v,i)=>{const[x,y]=[V[(i+1)%3],V[(i+2)%3]].map(o=>Math.atan2(o[1]-v[1],o[0]-v[0]));let z=Math.abs(x-y)*180/Math.PI;return z>180?360-z:z}),mx=Math.max(...A);

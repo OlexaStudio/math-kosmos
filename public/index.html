@@ -119,6 +119,7 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
 .pad .go{background:var(--mint);color:#fff;box-shadow:0 4px 0 #0b7d55}
 .choices{display:flex;gap:14px;justify-content:center;margin-top:18px;flex-wrap:wrap}
 .choices.w button{width:auto;height:auto;min-height:60px;padding:10px 18px;font-size:clamp(18px,4.5vw,22px);border-radius:18px}
+.clks{display:flex;justify-content:center;gap:10px;margin:8px 0}.clks>div{flex:1 1 0;max-width:170px;font-size:16px;line-height:1.3}.clks text{font-size:25px}.clks svg{width:100%;height:auto;display:block}
 .clk svg{width:min(220px,60vw);height:auto;display:block;margin:6px auto}
 .tri .ra{display:none}.answered .tri .ra{display:inline} /* позначка прямого кута — лише в поясненні, інакше вона і є відповіддю */
 .tri{width:min(300px,80%);height:auto;display:block;margin:6px auto;color:var(--ink)}
@@ -201,6 +202,7 @@ he:{title:'מסע המספרים',sub:'מתמטיקה לכיתה ג׳',hi:'של�
  clockQ:'מה השעה?',clockH:'המחוג הקצר מראה שעות, המחוג הארוך מראה דקות. מכל מספר על השעון למספר הבא עוברות 5 דקות.',
  dur:(a,b)=>`השיעור התחיל ב־${a} ונגמר ב־${b}. כמה דקות נמשך השיעור?`,durH:'סופרים כמה דקות עוברות מההתחלה עד הסוף:',
  endQ:(a,n)=>`הטיול התחיל ב־${a} ונמשך ${n} דקות. באיזו שעה הסתיים הטיול?`,endH:'מוסיפים את הדקות. 60 דקות = שעה אחת.',
+ serQ:'מה תהיה השעה הבאה בסדרה?',serH:(h,m)=>`החוקיות: בכל פעם מוסיפים ${[h?h==1?'שעה':h+' שעות':'',m?m+' דקות':''].filter(Boolean).join(' ו־')}.`,
  conv:[n=>`כמה דקות יש ב־${n} שעות?`,()=>'כמה דקות יש בחצי שעה?',()=>'כמה דקות יש ברבע שעה?',()=>'כמה דקות יש בשעה וחצי?',n=>`${n} דקות הן כמה שעות?`],convH:'בשעה אחת יש 60 דקות.',
  book:'ספר 10',all:'כל הנושאים',
  saved:'ההתקדמות נשמרת בדפדפן הזה, במכשיר הזה.',
@@ -228,6 +230,7 @@ uk:{title:'Подорож числами',sub:'Математика для 3 к�
  clockQ:'Котра година?',clockH:'Коротка стрілка показує години, довга — хвилини. Від однієї цифри на циферблаті до наступної — 5 хвилин.',
  dur:(a,b)=>`Урок почався о ${a} і закінчився о ${b}. Скільки хвилин тривав урок?`,durH:'Рахуємо, скільки хвилин минуло від початку до кінця:',
  endQ:(a,n)=>`Екскурсія почалася о ${a} і тривала ${n} хв. О котрій годині вона закінчилася?`,endH:'Додаємо хвилини. 60 хвилин = 1 година.',
+ serQ:'Котра година буде наступною в серії?',serH:(h,m)=>`Закономірність: щоразу додаємо ${[h?h+' год':'',m?m+' хв':''].filter(Boolean).join(' ')}.`,
  conv:[n=>`Скільки хвилин у ${n} годинах?`,()=>'Скільки хвилин у пів години?',()=>'Скільки хвилин у чверті години?',()=>'Скільки хвилин у півтори години?',n=>`${n} хвилин — це скільки годин?`],convH:'В одній годині 60 хвилин.',
  book:'Зошит 10',all:'Усі теми',
  saved:'Прогрес зберігається в цьому браузері на цьому пристрої.',
@@ -427,9 +430,10 @@ tri:{col:'#f97316',kind:'choice',ex:()=>M('△'),
     return`<div class="hint">${p.m==2?L.triQr:p.m?L.triQs:L.triQa}</div><svg class="tri" viewBox="-20 -20 300 230" aria-hidden="true"><polygon points="${q.join(' ')}" fill="#f9731633" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>${ex}</svg>${p.m==1?`<div class="fw">${L.cm}</div>`:''}`},
   ans:p=>p.m==2?'r'+(p.t?1:0):(p.m?'s':'a')+p.t,
   exp:p=>({r:p.m==2?L.triHr:p.m?L.triHs:L.triHa,st:[p.m==1?p.len.join(' , '):L.triA[p.t]]})},
-/* вимірювання часу, частина ב */
-time:{col:'#0ea5e9',ex:()=>M('8:30'),kind:p=>p.k==0||p.k==3?'qr':'num',
-  gen:l=>{const k=l==1?pick([0,0,2]):r(0,3);
+/* вимірювання часу, частина ב; k=4 — серія годинників (с. 168) */
+time:{col:'#0ea5e9',ex:()=>M('8:30'),kind:p=>p.k==0||p.k>=3?'qr':'num',
+  gen:l=>{const k=l==1?pick([0,0,2]):r(0,4);
+    if(k==4)return{k,s:60*r(1,6)+15*r(0,3),n:pick(l==2?[15,30,60]:[45,75,90,105])};
     if(k==0)return{k,h:r(1,12),m:l==1?pick([0,30]):l==2?5*r(0,11):r(0,59)};
     if(k==2){const c=l==1?r(1,3):r(0,4);return{k,c,n:c==0?r(2,5):c==4?r(2,4):0}}
     const s=60*r(7,10)+5*r(0,9),n=l==1?10*r(1,5):5*r(2,k==1?20:18);return{k,s,n}},
@@ -437,13 +441,15 @@ time:{col:'#0ea5e9',ex:()=>M('8:30'),kind:p=>p.k==0||p.k==3?'qr':'num',
     if(p.k==0)return`<div class="hint">${L.clockQ}</div><div class="clk">${clock(p.h,p.m)}</div>`+M(`${SL(0)} : ${SL(1)}`);
     if(p.k==1)return`<div class="wq">${L.dur(M(tm(p.s)),M(tm(p.s+p.n)))}</div>`;
     if(p.k==2)return`<div class="wq">${L.conv[p.c](p.c==4?p.n*60:p.n)}</div>`;
+    if(p.k==4)return`<div class="hint">${L.serQ}</div><div class="clks">${[0,1,2].map(i=>{const x=p.s+i*p.n;return`<div><b>${i+1}</b>${clock(Math.floor(x/60),x%60)}</div>`}).join('')}</div>`+M(`${SL(0)} : ${SL(1)}`);
     return`<div class="wq">${L.endQ(M(tm(p.s)),p.n)}</div>`+M(`${SL(0)} : ${SL(1)}`)},
-  ans:p=>p.k==0?[p.h,p.m]:p.k==1?p.n:p.k==2?[p.n*60,30,15,90,p.n][p.c]:[Math.floor((p.s+p.n)/60),(p.s+p.n)%60],
+  ans:p=>p.k==0?[p.h,p.m]:p.k==1?p.n:p.k==2?[p.n*60,30,15,90,p.n][p.c]:p.k==4?[Math.floor((p.s+3*p.n)/60),(p.s+3*p.n)%60]:[Math.floor((p.s+p.n)/60),(p.s+p.n)%60],
   show:a=>`${a[0]}:${String(a[1]).padStart(2,'0')}`,
   exp:p=>{const tm=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
     if(p.k==0)return{r:L.clockH,st:[tm(p.h*60+p.m)]};
     if(p.k==1)return{r:L.durH,st:[`${tm(p.s)} → ${tm(p.s+p.n)} = ${p.n}`]};
     if(p.k==2)return{r:L.convH,st:[[`${p.n} · 60 = ${p.n*60}`,'60 : 2 = 30','60 : 4 = 15','60 + 30 = 90',`${p.n*60} : 60 = ${p.n}`][p.c]]};
+    if(p.k==4)return{r:L.serH(Math.floor(p.n/60),p.n%60),st:[[0,1,2,3].map(i=>tm(p.s+i*p.n)).join(' → ')]};
     return{r:L.endH,st:[`${tm(p.s)} + ${p.n} = ${tm(p.s+p.n)}`]}}},
 word:{col:'#2dd4bf',ex:()=>M('25 ₪ + 13 ₪'),
   gen:l=>{const k=r(0,W.length-1);return{k,n:W[k].g(l)}},
@@ -452,12 +458,13 @@ word:{col:'#2dd4bf',ex:()=>M('25 ₪ + 13 ₪'),
 };
 const TP=['mult','div','divr','mul2','add','order','frac','num','word','tri','time'];
 const B10=['order','divr','add','num','tri','time'];
+/* кольори стрілок — як у зошиті: коротка синя, довга червона */
 function clock(h,m){let s='<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#1b2a5a" stroke-width="6"/>';
   for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?84:78;s+=`<line x1="${100+Math.sin(a)*r1}" y1="${100-Math.cos(a)*r1}" x2="${100+Math.sin(a)*88}" y2="${100-Math.cos(a)*88}" stroke="#1b2a5a" stroke-width="${i%5?1.5:3}"/>`}
   for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${100+Math.sin(a)*64}" y="${100-Math.cos(a)*64}" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#1b2a5a">${i}</text>`}
   const ha=((h%12)+m/60)*30*Math.PI/180,ma=m*6*Math.PI/180;
-  s+=`<line x1="100" y1="100" x2="${100+Math.sin(ha)*44}" y2="${100-Math.cos(ha)*44}" stroke="#ff5a5f" stroke-width="8" stroke-linecap="round"/>`;
-  s+=`<line x1="100" y1="100" x2="${100+Math.sin(ma)*74}" y2="${100-Math.cos(ma)*74}" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>`;
+  s+=`<line x1="100" y1="100" x2="${100+Math.sin(ha)*33}" y2="${100-Math.cos(ha)*33}" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/>`;
+  s+=`<line x1="100" y1="100" x2="${100+Math.sin(ma)*53}" y2="${100-Math.cos(ma)*53}" stroke="#ff5a5f" stroke-width="5" stroke-linecap="round"/>`;
   return s+'<circle cx="100" cy="100" r="6" fill="#1b2a5a"/></svg>'}
 const kindOf=(d,p)=>typeof d.kind=='function'?d.kind(p):d.kind||'num';
 
@@ -582,6 +589,7 @@ function key(k){
   if(kindOf(D[G.cur.t],G.cur.p)=='choice')return;
   if(k=='b')G.inp[G.f]=G.inp[G.f].slice(0,-1);
   else if(k=='ok')return check();
+  else if(G.cur.t=='time'&&G.f==1){if(G.inp[1].length<2)G.inp[1]+=k} /* хвилини: «05» і «00» */
   else if(G.inp[G.f].length<5&&G.inp[G.f]!=='0')G.inp[G.f]+=k;
   paint();
   if(G.mode=='race')raceCheck()}
