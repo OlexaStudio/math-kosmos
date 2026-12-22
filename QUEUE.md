@@ -1,6 +1,7 @@
 # math-kosmos — черга
 
 Сайт: https://math-kosmos.pages.dev · код: `public/index.html` (один файл).
+Репозиторій: https://github.com/OlexaStudio/math-kosmos — ВІДКРИТИЙ: без імен, пошти й відомостей про родину в файлах і комітах.
 Деплой: `npx --yes wrangler pages deploy public --project-name math-kosmos --branch main --commit-dirty=true` (без `--force`).
 Для кого: 3 клас ізраїльської школи; переважно комп'ютер (клавіатура), також телефон.
 
