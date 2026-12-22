@@ -804,6 +804,8 @@ function build(){stopRace();G=null;view=build;wipe=false;const p=S.bld[plot],pre
     <div class="btns"><button data-act="home">${H().home}</button>${used([p])?`<button data-act="wipe">${L.wipe}</button>`:''}</div></div>`);hdr()}
 /* перемалювати, не гублячи місця на сторінці й фокусу */
 function rebuild(sel){const y=scrollY;build();scrollTo(0,y);const n=app.querySelector(sel);if(n)n.focus({preventScroll:true})}
+/* прийшли зміни з іншого пристрою, поки дитина будує */
+function refocus(){const d=(document.activeElement||{}).dataset||{};rebuild(d.act?`[data-act="${d.act}"]${d.i?`[data-i="${d.i}"]`:d.k1?`[data-k1="${d.k1}"]`:''}`:'[data-act=none]')}
 function giftV(){stopRace();G=null;if(!gifts())return prizesV();view=giftV;
   put(app,`<div class="card end"><div class="bot">${bot('happy',rankOf())}</div><h2>${L.giftPick}</h2>
     <div class="pz three">${offer().map(id=>`<button data-act="take" data-p="${id}"><span aria-hidden="true">${pic(id)}</span>${pname(id)}</button>`).join('')}</div></div>`);hdr()}
@@ -958,7 +960,7 @@ async function push(keep){const a=ACC;if(!a||busy||!ls.get('mathkosmos.d.'+a.id)
   try{const x=await api('state',{id:a.id,rev:a.rev,state:S},keep===true);
     if(x.rev)a.rev=x.rev;
     else{ls.set('mathkosmos.d.'+a.id,1);
-      if(x.e=='rev'&&ACC===a){a.rev=x.me.rev;S=merge(x.me.state,S);clean();ls.set('mathkosmos.p.'+a.id,S);view===home?home():hdr();again=true}}}
+      if(x.e=='rev'&&ACC===a){a.rev=x.me.rev;S=merge(x.me.state,S);clean();ls.set('mathkosmos.p.'+a.id,S);view===home?home():view===build?refocus():hdr();again=true}}}
   catch(e){ls.set('mathkosmos.d.'+a.id,1)}
   busy=false;if(ACC===a&&(again||(ls.get('mathkosmos.d.'+a.id)&&!keep&&navigator.onLine!==false)))timer=setTimeout(push,again?50:20000)}
 
