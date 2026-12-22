@@ -159,6 +159,23 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
 .pz button,.off{border:4px solid transparent;border-radius:18px;padding:8px 4px;min-height:92px;background:var(--soft);color:var(--ink);font-size:14px;font-weight:700;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .pz span{font-size:38px;line-height:1.1}.pz.three span{font-size:56px}.pz button[aria-pressed=true]{border-color:var(--sun)}
 .off span{filter:grayscale(1);opacity:.28}.end h3{margin:12px 0 0;font-size:18px;text-align:start}
+.jr{--g:14px;--ic:84px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--g);isolation:isolate;padding-top:22px}
+.sta{position:relative;grid-column:var(--c4);grid-row:var(--r4);border:0;background:none;color:var(--ink);padding:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.sta::before{content:"";position:absolute;z-index:-1;top:calc(var(--ic)/2);border:0 dashed #ffffff8c}
+.sta.ok::before{border-style:solid;border-color:var(--sun)}
+.sta[data-d4=f]::before{inset-inline-start:50%;width:calc(100% + var(--g));border-top-width:5px}
+.sta[data-d4=b]::before{inset-inline-end:50%;width:calc(100% + var(--g));border-top-width:5px}
+.sta[data-d4=d]::before{left:calc(50% - 2px);height:calc(100% + var(--g));border-left-width:5px}
+.sta>svg,.sta .cup{width:var(--ic);height:var(--ic);flex:none;transition:transform .12s}.sta:hover>svg{transform:scale(1.07)}
+.sta .cup{display:grid;place-items:center;font-size:58px;line-height:1}.sta .cup.no{filter:grayscale(1);opacity:.55}
+.sta .lb{flex:1;width:min(100%,210px);background:var(--card);border-radius:16px;padding:7px 6px 9px;box-shadow:0 5px 0 #0002}
+.sta .lb b{display:block;font-size:16px;line-height:1.15}.sta .lb span{display:block}
+.sta.here .lb{background:var(--sun);color:#3a2a00}.sta.here .lv{color:#5c4500;font-weight:700}.sta.here .st{color:#3a2a00}.sta.here .st i{color:#3a2a0040}
+.sta .who1{position:absolute;top:-24px;inset-inline-start:calc(50% + 12px);width:62px}.sta .who1 svg{display:block;width:100%}
+.sta .fl{position:absolute;top:-10px;inset-inline-start:calc(50% + 14px);font-size:34px;line-height:1}
+.jr+.grid{margin-top:22px}
+.sbig{width:120px;height:120px;display:block;margin:0 auto}
+.end .lock{background:var(--soft);border-radius:16px;padding:12px;margin:12px 0 0;font-size:16px}
 .who{max-width:680px;margin:14px auto;text-align:center}
 .who h2{margin:0 0 14px;font-size:clamp(26px,6vw,38px);line-height:1.15}
 .ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,170px));justify-content:center;gap:12px}
@@ -187,6 +204,11 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
 #pn{border:0;color:#fff;max-width:12em;overflow:hidden;text-overflow:ellipsis;display:inline-block;min-height:40px}
 @media (max-width:520px){.heroes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .intro p{font-size:19px;margin:8px 0}
+@media (max-width:620px){.jr{--g:10px;--ic:68px;grid-template-columns:repeat(3,minmax(0,1fr))}.sta{grid-column:var(--c3);grid-row:var(--r3)}.sta::before{border-width:0!important;width:auto!important;height:auto!important;inset-inline:auto!important}
+.sta[data-d3=f]::before{inset-inline:50% auto!important;width:calc(100% + var(--g))!important;border-top-width:5px!important}
+.sta[data-d3=b]::before{inset-inline:auto 50%!important;width:calc(100% + var(--g))!important;border-top-width:5px!important}
+.sta[data-d3=d]::before{inset-inline:calc(50% - 2px) auto!important;height:calc(100% + var(--g))!important;border-inline-start-width:5px!important}
+.sta .lb b{font-size:14px}.sta .st{font-size:16px}.sta .who1{width:50px}.sta .fl{font-size:28px}}
 @media (max-width:520px){.hero{gap:8px}.bubble{padding:14px}.pl svg{width:60px;height:60px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pad button{min-height:56px}.hr{width:100%;justify-content:flex-end}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -219,7 +241,7 @@ const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
 const KEY='mathkosmos.v1';
 
 const HEROES=['robot','dragon','octo','fox'];
-function fresh(){return{hero:'robot',book:0,lang:/^(uk|ru)/i.test(navigator.language||'')?'uk':'he',snd:1,stars:0,best:{},lvl:{},facts:{},miss:[],race:0,day:'',streak:0,got:[],wear:{}}}
+function fresh(){return{hero:'robot',book:0,lang:/^(uk|ru)/i.test(navigator.language||'')?'uk':'he',snd:1,stars:0,best:{},lvl:{},facts:{},miss:[],race:0,day:'',streak:0,got:[],wear:{},done:{},grid:0}}
 let S=fresh();
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 /* гість — у KEY; гравець із кодом — у своєму ключі + на сервері */
@@ -241,6 +263,8 @@ he:{title:'מסע המספרים',sub:'מתמטיקה לכיתה ג׳',lvl:'רמ
  er:{invite:'ההזמנה כבר נוצלה או שפג תוקפה. מבקשים הזמנה חדשה.',nick:'השם צריך 2–14 אותיות או ספרות.',taken:'השם הזה כבר תפוס. בוחרים שם אחר.',pin:'בוחרים 4 תמונות.',wrong:'השם או הקוד לא נכונים. מנסים שוב.',locked:m=>`יותר מדי ניסיונות. אפשר לנסות שוב בעוד ${m} דקות.`,net:'אין חיבור. מנסים שוב.'},
  gift:'מתנה!',gifts:'המתנות שלי',giftN:n=>n==1?'מתנה אחת מחכה לך!':`${n} מתנות מחכות לך!`,giftTo:n=>n==1?'עוד ★ אחד למתנה':`עוד ${n} ★ למתנה`,giftPick:'בוחרים מתנה אחת',giftGet:'לבחור מתנה',giftAll:'אספת את כל המתנות!',giftOn:'לוחצים על מתנה כדי ללבוש או להוריד אותה.',giftNo:'עוד לא קיבלת',
  slots:{h:'כובעים',t:'ביד',p:'חברים'},prize:{h:['כובע קסמים','כובע מצחייה','כובע קש','כובע חוקרים','כובע בוגרים','פפיון','פרח','כתר'],t:['בלון','כדורגל','סוכרייה','עפיפון','דגל','גיטרה','טלסקופ','גביע'],p:['חתול','צב','ארנב','כלב','פרפר','פינגווין','תוכי','חד־קרן']},
+ jr:'מפת המסע',here:'אנחנו כאן',passed:'עברנו!',fin:'סוף המסע',finAll:'עברת את כל התחנות!',stN:(a,b)=>`${a} מתוך ${b} תחנות`,train:'אימון',big:'האתגר הגדול',
+ bigIn:n=>`${n?'10 תרגילים מעורבים: מהתחנה הזאת ומתחנות שכבר עברת.':'10 תרגילים מהתחנה הזאת.'} בלי שעון. 8 תשובות נכונות – והתחנה שלך!`,bigLock:'🔒 האתגר הגדול ייפתח אחרי אימון עם 8 תשובות נכונות מתוך 10.',bigOpen:'האתגר הגדול נפתח!',bigYes:'התחנה שלך!',bigNo:'עוד קצת! צריך 8 תשובות נכונות. לא איבדת כלום – אפשר לנסות שוב.',
  par:'להורים',savedA:'ההתקדמות נשמרת בשחקן שלך, בכל המכשירים.',
  map:'המפה של לוח הכפל',mapNote:'משבצת ירוקה – תרגיל שאתה כבר יודע. אדומה – כדאי לתרגל עוד.',
  miss:'תיקון טעויות',missN:n=>`${n} תרגילים לתיקון`,race:'מרוץ 60 שניות',record:'שיא',
@@ -279,6 +303,8 @@ uk:{title:'Подорож числами',sub:'Математика для 3 к�
  er:{invite:'Це запрошення вже використане або застаріле. Попроси нове.',nick:'Ім’я — від 2 до 14 літер чи цифр.',taken:'Таке ім’я вже зайняте. Обери інше.',pin:'Обери 4 картинки.',wrong:'Ім’я або код не підходять. Спробуй ще раз.',locked:m=>`Забагато спроб. Спробуй знову через ${m} хв.`,net:'Немає зв’язку. Спробуй ще раз.'},
  gift:'Подарунок!',gifts:'Мої призи',giftN:n=>`${n} ${pl(n,'подарунок чекає','подарунки чекають','подарунків чекають')} на тебе!`,giftTo:n=>`Ще ${n} ★ до подарунка`,giftPick:'Обери один подарунок',giftGet:'Обрати подарунок',giftAll:'Усі призи зібрано!',giftOn:'Натисни на приз, щоб одягти або зняти його.',giftNo:'ще не отримано',
  slots:{h:'Шапки',t:'У руці',p:'Друзі'},prize:{h:['Циліндр','Кепка','Капелюшок','Шолом дослідника','Шапка випускника','Бантик','Квітка','Корона'],t:['Кулька','М’яч','Льодяник','Повітряний змій','Прапорець','Гітара','Телескоп','Кубок'],p:['Котик','Черепаха','Кролик','Песик','Метелик','Пінгвін','Папуга','Єдиноріг']},
+ jr:'Карта подорожі',here:'Ми тут',passed:'Пройдено!',fin:'Фініш',finAll:'Усі станції пройдено!',stN:(a,b)=>`${a} з ${b} станцій`,train:'Тренування',big:'Велике випробування',
+ bigIn:n=>`${n?'10 мішаних прикладів: із цієї станції та з пройдених.':'10 прикладів із цієї станції.'} Без годинника. 8 правильних — і станція твоя!`,bigLock:'🔒 Велике випробування відкриється після тренування, де 8 з 10 правильно.',bigOpen:'Відкрито велике випробування!',bigYes:'Станція твоя!',bigNo:'Ще трішки! Треба 8 правильних. Нічого не втрачено — спробуй ще раз.',
  par:'Для батьків',savedA:'Прогрес зберігається у твоєму гравці, на всіх пристроях.',
  map:'Карта таблиці множення',mapNote:'Зелена клітинка — приклад, який ти вже знаєш. Червона — варто ще потренувати.',
  miss:'Робота над помилками',missN:n=>`${n} ${pl(n,'приклад','приклади','прикладів')} на повтор`,race:'Перегони 60 секунд',record:'Рекорд',
@@ -304,7 +330,7 @@ uk:{title:'Подорож числами',sub:'Математика для 3 к�
  conv:[n=>`Скільки хвилин у ${n} годинах?`,()=>'Скільки хвилин у пів години?',()=>'Скільки хвилин у чверті години?',()=>'Скільки хвилин у півтори години?',n=>`${n} хвилин — це скільки годин?`],convH:'В одній годині 60 хвилин.',
  book:'Зошит 10',all:'Усі теми',
  saved:'Прогрес зберігається в цьому браузері на цьому пристрої.',
- names:{mult:'Таблиця множення',div:'Ділення',divr:'Ділення з остачею',mul2:'Множення на одноцифрове',add:'Додавання й віднімання',order:'Порядок дій',frac:'Дроби',num:'Числа до 10 000',word:'Задачі',tri:'Трикутники',time:'Вимірювання часу'}}
+ names:{mult:'Таблиця множення',div:'Ділення',divr:'Ділення з остачею',mul2:'Множення на одноцифрове',add:'Додавання й віднімання',order:'Порядок дій',frac:'Дроби',num:'Числа до 10 000',word:'Задачі',tri:'Трикутники',time:'Вимірювання часу'}}
 };
 let L=T[S.lang]||T.he;
 const H=()=>L.hero[S.hero];
@@ -559,7 +585,7 @@ function clean(){
   S.day=typeof S.day=='string'?S.day:'';
   const best={},lvl={};
   for(const t of TP){if(S.best&&S.best[t]!=null)best[t]=n(S.best[t],0,3,0);if(S.lvl&&S.lvl[t]!=null)lvl[t]=n(S.lvl[t],1,3,1)}
-  S.best=best;S.lvl=lvl;
+  S.best=best;S.lvl=lvl;const dn=S.done&&typeof S.done=='object'?S.done:{};S.done={};for(const t of TP)if(dn[t])S.done[t]=1;S.grid=S.grid?1:0;
   const facts={};if(S.facts&&typeof S.facts=='object')for(const[k,f]of Object.entries(S.facts))if(/^\d+x\d+$/.test(k)&&f)facts[k]={s:n(f.s,0,5,0),e:f.e?1:0};
   S.facts=facts;
   S.got=Array.isArray(S.got)?[...new Set(S.got.filter(isPrize))]:[];
@@ -567,6 +593,13 @@ function clean(){
   S.book=S.book?1:0;if(!HEROES.includes(S.hero))S.hero='robot';
   S.miss=Array.isArray(S.miss)?S.miss.filter(m=>m&&TP.includes(m.t)&&okP(m.p)&&(m.t!='word'||W[m.p.k])).slice(-40):[]}
 clean();
+
+/* ---------- подорож: станція = тема; пройдена — коли складено велике випробування ---------- */
+const BIG=8;
+const here=()=>TP.find(t=>!S.done[t]);
+const canBig=t=>!!S.done[t]||(S.best[t]||0)>=2;
+/* теми десяти прикладів: половина зі станції, половина з пройдених (по колу, щоб трапилось якнайбільше різних) */
+function plan(t){const o=shuf(TP.filter(x=>x!=t&&S.done[x])),a=[];for(let i=0;i<10;i++)a.push(i<5||!o.length?t:o[i%o.length]);return shuf(a)}
 
 /* ---------- малюнки ---------- */
 const RK=[0,10,30,60,100,160];
@@ -653,16 +686,33 @@ function home(){
     <div class="chips"><span class="chip">★ ${S.stars}</span><span class="chip">${H().ranks[rk]}</span>${live?`<span class="chip">${L.streak(S.streak)}</span>`:''}${S.race?`<span class="chip">${L.record}: ${S.race}</span>`:''}</div>
     ${nx?`<div class="prog">${L.toNext(nx-S.stars)}<i><b style="width:${Math.round((S.stars-RK[rk])/(nx-RK[rk])*100)}%"></b></i></div>`:''}</div></section>
   ${giftBar()}
-  <div class="filt" role="group"><button data-act="book" data-b="0" aria-pressed="${!S.book}">${L.all}</button><button data-act="book" data-b="1" aria-pressed="${!!S.book}">${L.book}</button></div>
+  <div class="filt" role="group"><button data-act="jr" aria-pressed="${!S.grid}">${L.jr}</button><button data-act="book" data-b="0" aria-pressed="${!!S.grid&&!S.book}">${L.all}</button><button data-act="book" data-b="1" aria-pressed="${!!S.grid&&!!S.book}">${L.book}</button></div>
+  ${S.grid?'':journey()}
   <section class="grid">
     ${S.miss.length?`<button class="pl hot" data-go="miss">${planet('#ff8a3d',1)}<b>${L.miss}</b><span class="ex">${L.missN(S.miss.length)}</span></button>`:''}
-    ${(S.book?B10:TP).map((t,i)=>`<button class="pl" data-go="${t}">${planet(D[t].col,i)}<b>${L.names[t]}</b><span class="ex">${D[t].ex()}</span><span class="st">${starRow(S.best[t]||0)}</span><span class="lv">${L.lvl} ${S.lvl[t]||1}</span></button>`).join('')}
+    ${!S.grid?'':(S.book?B10:TP).map((t,i)=>`<button class="pl" data-go="${t}">${planet(D[t].col,i)}<b>${L.names[t]}</b><span class="ex">${D[t].ex()}</span><span class="st">${starRow(S.best[t]||0)}</span><span class="lv">${L.lvl} ${S.lvl[t]||1}</span></button>`).join('')}
     <button class="pl hot" data-go="race">${planet('#ffffff',0)}<b>${L.race}</b><span class="ex">${L.record}: ${S.race||0}</span></button>
   </section>
   <section class="mapbox"><h2>${L.map}</h2><p>${L.mapNote}</p>${map()}</section>
   <div class="alt"><button data-act="hero">${L.chg}</button><button data-act="who">${L.swap}</button></div>
   <p class="note">${ACC?L.savedA:L.saved} · <a href="/parents">${L.par}</a></p>`);
-  hdr()}
+  hdr();
+  const b=from&&app.querySelector(`.sta[data-t="${from}"]`);from=null;if(b)b.scrollIntoView({block:'center'})}
+
+/* стежка змійкою: 11 станцій і фініш — рівно 4×3 на комп'ютері й 3×4 на телефоні */
+let from=null; /* станція, з якої повертаємось: карта відкриється на ній */
+function snake(i,n){const w=Math.floor(i/n),k=i%n;return{c:w%2?n-k:k+1,r:w+1,d:i==TP.length?'':k==n-1?'d':w%2?'b':'f'}}
+function journey(){const h=here(),n=TP.filter(t=>S.done[t]).length;
+  const at=i=>{const a=snake(i,4),b=snake(i,3);return`style="--c4:${a.c};--r4:${a.r};--c3:${b.c};--r3:${b.r}" data-d4="${a.d}" data-d3="${b.d}"`};
+  const me=`<span class="who1" aria-hidden="true">${bot('happy',rankOf())}</span>`;
+  return`<section class="jr" aria-label="${L.jr}">${TP.map((t,i)=>{const ok=S.done[t],me1=t==h;
+    return`<button class="sta${ok?' ok':''}${me1?' here':''}" data-act="sta" data-t="${t}" ${at(i)}>${planet(D[t].col,i)}${me1?me:ok?'<span class="fl" aria-hidden="true">🚩</span>':''}<span class="lb"><b>${L.names[t]}</b><span class="st">${starRow(S.best[t]||0)}</span><span class="lv">${me1?L.here:ok?L.passed:L.lvl+' '+(S.lvl[t]||1)}</span></span></button>`}).join('')}
+    <div class="sta${h?'':' here'}" ${at(TP.length)}><span class="cup${h?' no':''}" aria-hidden="true">🏆</span>${h?'':me}<span class="lb"><b>${L.fin}</b><span class="lv">${h?L.stN(n,TP.length):L.finAll}</span></span></div></section>`}
+function station(t){stopRace();G=null;from=t;view=()=>station(t);const ok=canBig(t),tr=`<button data-go="${t}">${L.train}</button>`,bg=`<button data-go="big:${t}">${L.big}</button>`;
+  put(app,`<div class="card end intro">${planet(D[t].col,TP.indexOf(t)).replace('<svg','<svg class="sbig"')}<h2>${L.names[t]}</h2><p class="ex">${D[t].ex()}</p>
+    <div class="st">${starRow(S.best[t]||0)}</div>${S.done[t]?`<p class="up">🚩 ${L.passed}</p>`:`<p class="lv">${L.lvl} ${S.lvl[t]||1}</p>`}
+    ${ok?`<p>${L.bigIn(TP.some(x=>x!=t&&S.done[x]))}</p>`:`<p class="lock">${L.bigLock}</p>`}
+    <div class="btns">${ok&&!S.done[t]?bg+tr:tr+(ok?bg:'')}<button data-act="home">${H().home}</button></div></div>`);hdr()}
 
 /* скільки ще до наступного подарунка; null — усе зібрано */
 const toGift=()=>S.got.length>=PALL.length?null:Math.max(1,(S.got.length+1)*PSTEP-S.stars);
@@ -689,13 +739,14 @@ function start(t){
   if(t=='race')return raceIntro();
   if(t=='miss'){if(!S.miss.length)return home();const list=shuf(S.miss).slice(0,10);G={mode:'miss',t,list,n:list.length}}
   else if(D[t])G={mode:'round',t,n:10,seen:new Set()};
+  else if(D[t.slice(4)]&&canBig(t.slice(4))){const b=t.slice(4);G={mode:'big',t:b,n:10,plan:plan(b),seen:new Set()}}
   else return home();
   Object.assign(G,{i:0,ok:0,wrong:[],marks:[]});newQ();play()}
 
 function newQ(){
   if(G.mode=='miss')G.cur=G.list[G.i];
   else if(G.mode=='race'){const t=Math.random()<.6?'mult':'div',p=D[t].gen(2);p.m=0;G.cur={t,p}}
-  else{const d=D[G.t],l=S.lvl[G.t]||1;let p,k,n=0;do{p=d.gen(l);k=d.fact?fk(...d.fact(p)):JSON.stringify(p)}while(G.seen.has(k)&&++n<15);G.seen.add(k);G.cur={t:G.t,p}}
+  else{const t=G.plan?G.plan[G.i]:G.t,d=D[t],l=S.lvl[t]||1;let p,k,n=0;do{p=d.gen(l);k=t+(d.fact?fk(...d.fact(p)):JSON.stringify(p))}while(G.seen.has(k)&&++n<15);G.seen.add(k);G.cur={t,p}}
   G.inp=['',''];G.f=0;G.done=false;G.miss1=false}
 
 function play(){
@@ -704,8 +755,8 @@ function play(){
   const dots=race?'':Array.from({length:G.n},(_,i)=>`<i class="${G.marks[i]===1?'on':G.marks[i]===0?'no':''}"></i>`).join('');
   put(app,`<div class="top"><button class="x" data-act="home" aria-label="${L.quit}">✕</button>
     ${race?`<div class="timer"><i id="tbar"></i></div><b class="cnt">${G.ok}</b>`
-    :`<div class="track">${dots}<span class="goal" style="background:${D[q.t].col}"></span><span class="rocket" style="inset-inline-start:${G.i/G.n*92}%">${rocket()}</span></div><b class="cnt">${G.i+1}/${G.n}</b>`}</div>
-  <div class="card" id="pc"><div class="tag">${race?L.race:L.names[q.t]+' · '+L.lvl+' '+(S.lvl[q.t]||1)}</div>
+    :`<div class="track">${dots}<span class="goal" style="background:${D[G.mode=='big'?G.t:q.t].col}"></span><span class="rocket" style="inset-inline-start:${G.i/G.n*92}%">${rocket()}</span></div><b class="cnt">${G.i+1}/${G.n}</b>`}</div>
+  <div class="card" id="pc"><div class="tag">${race?L.race:(G.mode=='big'?'🚩 '+L.big+' · ':'')+L.names[q.t]+' · '+L.lvl+' '+(S.lvl[q.t]||1)}</div>
     <div class="q" id="q">${txt}</div><div class="fb" id="fb"></div>
     ${k=='choice'?`<div class="choices${q.t=='tri'?' w':''}"${q.t=='tri'?'':' dir="ltr"'}>${d.choices(q.p).map(c=>Array.isArray(c)?c:[c,c]).map(([v,t])=>`<button data-ch="${v}">${t}</button>`).join('')}</div>`
     :`<div class="pad" dir="ltr">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="b" aria-label="⌫">⌫</button><button data-k="0">0</button>${race?'<span></span>':'<button data-k="ok" class="go" aria-label="✓">✓</button>'}</div>`}
@@ -761,16 +812,17 @@ function end(){
   const n=G.n,ok=G.ok,st=ok>=n?3:ok>=n*.8?2:ok>=n*.6?1:0;let up=false;
   if(G.mode=='round'){const t=G.t,lv=S.lvl[t]||1;S.best[t]=Math.max(S.best[t]||0,st);
     if(ok>=9&&lv<3){S.lvl[t]=lv+1;up=true}else if(ok<=5&&lv>1)S.lvl[t]=lv-1}
+  const t=G.t,big=G.mode=='big',win=big&&ok>=BIG,open=G.mode=='round'&&!S.done[t]&&canBig(t);if(win)S.done[t]=1;
   S.stars+=st;streak();save();if(st>=2)sfx.win();
-  const res={n,ok,st,up,wrong:G.wrong.slice(0,6)};view=()=>showEnd(res);showEnd(res)}
+  const res={n,ok,st,up,t,big,win,open,all:win&&!here(),wrong:G.wrong.slice(0,6)};view=()=>showEnd(res);showEnd(res)}
 
 function showEnd(x){
-  put(app,`<div class="card end"><div class="bot">${bot(x.st?'happy':'ok',rankOf())}</div><h2>${H().done}</h2>
+  put(app,`<div class="card end"><div class="bot">${bot(x.st?'happy':'ok',rankOf())}</div><h2>${x.all?L.finAll:x.win?'🚩 '+L.bigYes:x.big?L.big:H().done}</h2>
     <div class="big">${[0,1,2].map(i=>`<span class="${i<x.st?'on':''}" style="--d:${i*.25}s">★</span>`).join('')}</div>
-    <p class="sc">${L.score(x.ok,x.n)}</p>${x.up?`<p class="up">${L.up}</p>`:''}
+    <p class="sc">${L.score(x.ok,x.n)}</p>${x.up?`<p class="up">${L.up}</p>`:''}${x.open?`<p class="up">🚩 ${L.bigOpen}</p>`:''}${x.big&&!x.win?`<p>${L.bigNo}</p>`:''}
     ${x.wrong.length?`<div class="wr"><b>${L.yourMist}</b>${x.wrong.map(q=>{const e=D[q.t].exp(q.p);return`<div class="step" dir="ltr">${e.st[e.st.length-1]}</div>`}).join('')}</div>`:''}
     ${giftEnd()}
-    <div class="btns"><button data-act="again">${L.again}</button><button data-act="home">${H().home}</button></div></div>`);
+    <div class="btns">${x.win?`<button data-act="home">${H().home}</button>`:`${x.open?`<button data-go="big:${x.t}">${L.big}</button>`:''}<button data-act="again">${L.again}</button><button data-act="home">${H().home}</button>`}</div></div>`);
   hdr()}
 
 /* ---------- перегони ---------- */
@@ -804,7 +856,7 @@ function load(o){S=Object.assign(fresh(),{lang:S.lang,snd:S.snd},o);clean();appl
 
 /* два пристрої грали окремо: нічого зі здобутого не губимо */
 function merge(a,b){const o=Object.assign({},a,b),mx=(x={},y={})=>{const z={...x};for(const k in y)z[k]=Math.max(z[k]||0,y[k]);return z};
-  o.stars=Math.max(a.stars||0,b.stars||0);o.race=Math.max(a.race||0,b.race||0);o.best=mx(a.best,b.best);o.lvl=mx(a.lvl,b.lvl);
+  o.stars=Math.max(a.stars||0,b.stars||0);o.race=Math.max(a.race||0,b.race||0);o.best=mx(a.best,b.best);o.lvl=mx(a.lvl,b.lvl);o.done=mx(a.done,b.done);
   o.facts={...a.facts};for(const k in b.facts){const x=o.facts[k];if(!x||b.facts[k].s>=x.s)o.facts[k]=b.facts[k]}
   o.got=[...new Set([...(a.got||[]),...(b.got||[])])];o.wear={...a.wear,...b.wear};
   const seen=new Set();o.miss=[...(a.miss||[]),...(b.miss||[])].filter(m=>{const k=JSON.stringify(m);return!seen.has(k)&&seen.add(k)}).slice(-40);
@@ -863,6 +915,8 @@ const ACT={
   who(){who()},hero(){heroV()},gift(){giftV()},prizes(){prizesV()},
   take(b){const id=b.dataset.p;if(!gifts()||!offer().includes(id))return;S.got.push(id);S.wear[id[0]]=id;save();sfx.win();prizesV();scrollTo(0,0)},
   wear(b){const id=b.dataset.p,k=id[0];if(!S.got.includes(id))return;if(S.wear[k]==id)delete S.wear[k];else S.wear[k]=id;save();const y=scrollY;prizesV();scrollTo(0,y);const n=app.querySelector(`[data-p="${id}"]`);if(n)n.focus({preventScroll:true})},
+  sta(b){if(D[b.dataset.t]){station(b.dataset.t);scrollTo(0,0)}},
+  jr(){S.grid=0;save();home()},
   guest(){guest();home()},
   as(b){const p=people()[+b.dataset.i];if(!p)return;if(ACC&&ACC.id==p.id)return home();Q={nick0:p.nick,hero:p.hero,nick:'',pin:''};loginV()},
   have(){Q={nick:'',pin:''};loginV();document.getElementById('nk').focus()},
@@ -908,7 +962,7 @@ document.addEventListener('click',e=>{
   if(act=='again')return start(lastAgain||'mult');
   if(act=='go')return startRace();
   if(act=='lang'){if(T[l]){grab();S.lang=l;if(!Q)save();applyLang();view()}return}
-  if(act=='book'){S.book=+b.dataset.b?1:0;save();return home()}
+  if(act=='book'){S.grid=1;S.book=+b.dataset.b?1:0;save();return home()}
   if(act=='snd'){S.snd=S.snd?0:1;save();hdr()}});
 document.addEventListener('keydown',e=>{
   if(e.key=='Enter'&&e.target.id=='nk'){e.preventDefault();e.target.blur();if(Q&&Q.pin.length==4)send();return}

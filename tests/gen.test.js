@@ -1,7 +1,7 @@
 const fs=require('fs');
 const html=fs.readFileSync(require('path').join(__dirname,'../public/index.html'),'utf8');
 let js=html.split('<script>\n')[1].split('</script>')[0];
-js=js.replace('applyLang();boot();','globalThis.__t={merge,clean,gifts,offer,PALL,HEROES,D,TP,W,ord,S,T,kindOf,setLang:l=>{S.lang=l;L=T[l]}};');
+js=js.replace('applyLang();boot();','globalThis.__t={plan,here,canBig,snake,merge,clean,gifts,offer,PALL,HEROES,D,TP,W,ord,S,T,kindOf,setLang:l=>{S.lang=l;L=T[l]}};');
 const el=()=>({set innerHTML(v){},textContent:'',setAttribute(){},classList:{toggle(){},add(){},remove(){}},querySelector(){return null}});
 globalThis.document={getElementById:el,querySelectorAll:()=>[],documentElement:el(),addEventListener(){}};
 globalThis.localStorage={getItem:()=>null,setItem(){}};
@@ -19,6 +19,17 @@ const errs=[];const stat={};
   const m=merge({stars:9,got:['h0'],wear:{h:'h0'},facts:{}},{stars:11,got:['t0'],wear:{t:'t0'},facts:{}});if(m.got.length!=2||m.wear.h!='h0'||m.wear.t!='t0')bad('злиття',m);
   if(merge({stars:9,facts:{}},{stars:5,facts:{}}).got.length)bad('старий стан',0);
   for(const l of['he','uk'])for(const q of'htp')if(new Set(T[l].prize[q]).size!=8)bad('назви',l+q)}
+/* подорож: де стоїть герой, коли відкрито випробування, з чого воно складене, чи суцільна стежка */
+{const {S,clean,plan,here,canBig,snake,merge,TP}=globalThis.__t,bad=(m,x)=>errs.push('journey '+m+' '+JSON.stringify(x));
+  S.done={mult:1,zz:1,__proto__:{div:0}};S.best={div:1,divr:2};S.grid='x';clean();if(JSON.stringify(S.done)!='{"mult":1}'||S.grid!==1)bad('чистка',S.done);
+  if(here()!='div'||canBig('div')||!canBig('divr')||!canBig('mult'))bad('поточна/замок',here());
+  S.done={};if(plan('add').some(t=>t!='add')||plan('add').length!=10)bad('перша станція',0);
+  S.done={mult:1,div:1,time:1};for(let i=0;i<500;i++){const a=plan('add'),c=t=>a.filter(x=>x==t).length;if(a.length!=10||c('add')!=5||!c('mult')||!c('div')||!c('time')||c('add')+c('mult')+c('div')+c('time')!=10){bad('склад',a);break}}
+  S.done=Object.fromEntries(TP.map(t=>[t,1]));if(here()!==undefined)bad('кінець',here());
+  for(const n of[3,4]){const c=[];for(let i=0;i<=TP.length;i++)c.push(snake(i,n));if(new Set(c.map(x=>x.c+','+x.r)).size!=12)bad('клітинки',n);
+    for(let i=0;i<TP.length;i++){const a=c[i],b=c[i+1],d=b.r>a.r?(b.c==a.c?'d':'?'):b.c-a.c==1?'f':a.c-b.c==1?'b':'?';if(d!=a.d)bad('стежка '+n,i)}}
+  const m=merge({stars:1,done:{mult:1},facts:{}},{stars:1,done:{div:1},facts:{}});if(!m.done.mult||!m.done.div)bad('злиття',m.done);
+  S.done='x';S.best={};S.grid=0;clean();if(Object.keys(S.done).length)bad('чистка2',S.done)}
 for(const lang of ['he','uk']){setLang(lang);
 for(const t of TP)for(let l=1;l<=3;l++)for(let i=0;i<3000;i++){
   const d=D[t],p=d.gen(l),a=d.ans(p),k=kindOf(d,p);const key=t+l;
