@@ -1,7 +1,7 @@
 const fs=require('fs');
 const html=fs.readFileSync(require('path').join(__dirname,'../public/index.html'),'utf8');
 let js=html.split('<script>\n')[1].split('</script>')[0];
-js=js.replace('applyLang();boot();','globalThis.__t={plan,here,canBig,snake,merge,clean,gifts,offer,PALL,HEROES,D,TP,W,ord,S,T,kindOf,setLang:l=>{S.lang=l;L=T[l]}};');
+js=js.replace('applyLang();boot();','globalThis.__t={put1,used,left,piece,EMPTY,plan,here,canBig,snake,merge,clean,gifts,offer,PALL,HEROES,D,TP,W,ord,S,T,kindOf,setLang:l=>{S.lang=l;L=T[l]}};');
 const el=()=>({set innerHTML(v){},textContent:'',setAttribute(){},classList:{toggle(){},add(){},remove(){}},querySelector(){return null}});
 globalThis.document={getElementById:el,querySelectorAll:()=>[],documentElement:el(),addEventListener(){}};
 globalThis.localStorage={getItem:()=>null,setItem(){}};
@@ -19,6 +19,17 @@ const errs=[];const stat={};
   const m=merge({stars:9,got:['h0'],wear:{h:'h0'},facts:{}},{stars:11,got:['t0'],wear:{t:'t0'},facts:{}});if(m.got.length!=2||m.wear.h!='h0'||m.wear.t!='t0')bad('злиття',m);
   if(merge({stars:9,facts:{}},{stars:5,facts:{}}).got.length)bad('старий стан',0);
   for(const l of['he','uk'])for(const q of'htp')if(new Set(T[l].prize[q]).size!=8)bad('назви',l+q)}
+/* будівництво: деталь за відповідь, зняте повертається, понад запас не поставити, сміття не проходить, злиття не губить */
+{const {S,T,clean,merge,put1,used,left,piece,EMPTY}=globalThis.__t,bad=(m,x)=>errs.push('build '+m+' '+JSON.stringify(x));
+  S.stars=20;S.blk=null;S.bld=null;clean();if(S.blk!=70||S.bld.length!=4||left()!=70)bad('старт',[S.blk,S.bld.length]);
+  S.blk=2;S.bld=[];clean();if(!put1(0,'a0')||!put1(79,'l5')||put1(5,'b1')||left()!=0)bad('запас',left());
+  if(!put1(0,'c2')||left()!=0||S.bld[0].slice(0,2)!='c2')bad('перефарбувати',S.bld[0]);if(!put1(0,'c2')||left()!=1||!put1(79,'..')||left()!=2||S.bld[0]!=EMPTY)bad('зняти',left());
+  put1(3,'..');if(left()!=2)bad('гумка по порожньому',left());
+  S.bld=['<b>','z9'.repeat(80),EMPTY+'a0','a0'+EMPTY.slice(2),7];S.blk=0;clean();if(S.bld.length!=4||used(S.bld)!=1||S.blk!=1)bad('чистка',[S.bld,S.blk]);
+  const a='a0a0'+EMPTY.slice(4),b='b1'+EMPTY.slice(2),m=merge({stars:1,facts:{},blk:5,bld:[a,EMPTY]},{stars:1,facts:{},blk:9,bld:[b,b]});if(m.blk!=9||m.bld[0]!=a||m.bld[1]!=b)bad('злиття',m.bld);
+  merge({stars:1,facts:{}},{stars:1,facts:{}});for(const l of['he','uk'])if(T[l].parts.length!=12||T[l].cols.length!=6)bad('назви',l);
+  for(let i=0;i<12;i++)if(/undefined|NaN/.test(piece(String.fromCharCode(97+i)+'3')))bad('малюнок',i);
+  S.stars=0;S.blk=null;S.bld=[];clean()}
 /* подорож: де стоїть герой, коли відкрито випробування, з чого воно складене, чи суцільна стежка */
 {const {S,clean,plan,here,canBig,snake,merge,TP}=globalThis.__t,bad=(m,x)=>errs.push('journey '+m+' '+JSON.stringify(x));
   S.done={mult:1,zz:1,__proto__:{div:0}};S.best={div:1,divr:2};S.grid='x';clean();if(JSON.stringify(S.done)!='{"mult":1}'||S.grid!==1)bad('чистка',S.done);
