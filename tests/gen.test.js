@@ -1,11 +1,11 @@
 const fs=require('fs');
 const html=fs.readFileSync(require('path').join(__dirname,'../public/index.html'),'utf8');
 let js=html.split('<script>\n')[1].split('</script>')[0];
-js=js.replace('applyLang();home();','globalThis.__t={D,TP,W,ord,S,T,kindOf,setLang:l=>{S.lang=l;L=T[l]}};');
+js=js.replace('applyLang();boot();','globalThis.__t={merge,HEROES,D,TP,W,ord,S,T,kindOf,setLang:l=>{S.lang=l;L=T[l]}};');
 const el=()=>({set innerHTML(v){},textContent:'',setAttribute(){},classList:{toggle(){},add(){},remove(){}},querySelector(){return null}});
 globalThis.document={getElementById:el,querySelectorAll:()=>[],documentElement:el(),addEventListener(){}};
 globalThis.localStorage={getItem:()=>null,setItem(){}};
-globalThis.navigator={language:'he'};
+globalThis.navigator={language:'he'};globalThis.addEventListener=()=>{};
 eval(js);
 const {D,TP,ord,setLang,kindOf}=globalThis.__t;
 const errs=[];const stat={};
@@ -40,6 +40,11 @@ for(const t of TP)for(let l=1;l<=3;l++)for(let i=0;i<3000;i++){
   if(t=='order'&&ord(p).v<0)bad('order neg');
   stat[key]=stat[key]||{min:1e9,max:-1};for(const v of vals)if(typeof v=='number'){stat[key].min=Math.min(stat[key].min,v);stat[key].max=Math.max(stat[key].max,v)}
 }}
+// злиття прогресу з двох пристроїв і переклади світів
+{const{merge,HEROES,T}=globalThis.__t,a={stars:5,best:{add:3},lvl:{add:2},facts:{'2x3':{s:4,e:0}},miss:[{t:'add',p:{a:1}}],race:3,day:'2026-12-22',streak:4},b={stars:8,best:{add:1,tri:2},lvl:{},facts:{'2x3':{s:1,e:1},'2x4':{s:1,e:0}},miss:[{t:'add',p:{a:1}}],race:9,day:'2026-12-9',streak:1},m=merge(a,b);
+ if(m.stars!=8||m.race!=9||m.best.add!=3||m.best.tri!=2||m.facts['2x3'].s!=4||!m.facts['2x4']||m.miss.length!=1||m.day!='2026-12-22'||m.streak!=4)errs.push('merge '+JSON.stringify(m));
+ for(const l of ['he','uk'])for(const h of HEROES){const x=T[l].hero[h];if(!x||x.ranks.length!=6||!x.hi||!x.done||!x.home||!x.n)errs.push('hero text '+l+h)}
+ const kh=Object.keys(T.he).sort()+'',ku=Object.keys(T.uk).sort()+'';if(kh!=ku)errs.push('мови мають різні ключі')}
 console.log('ERRORS:',errs.length);errs.forEach(x=>console.log(x));
 console.log(Object.entries(stat).map(([k,v])=>`${k}:${v.min}-${v.max}`).join('  '));
 // samples for eyeballing
