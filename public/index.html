@@ -117,7 +117,13 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
 .pad button{border:0;border-radius:18px;min-height:62px;font-size:28px;font-weight:700;background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line)}
 .pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .pad .go{background:var(--mint);color:#fff;box-shadow:0 4px 0 #0b7d55}
-.choices{display:flex;gap:14px;justify-content:center;margin-top:18px}
+.choices{display:flex;gap:14px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.choices.w button{width:auto;height:auto;min-height:60px;padding:10px 18px;font-size:clamp(18px,4.5vw,22px);border-radius:18px}
+.clk svg{width:min(220px,60vw);height:auto;display:block;margin:6px auto}
+.tri{width:min(300px,80%);height:auto;display:block;margin:6px auto;color:var(--ink)}
+.filt{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.filt button{border:0;border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700;background:#ffffff26;color:#fff}
+.filt button[aria-pressed=true]{background:#fff;color:#1d3a99}
 .choices button{border:0;width:84px;height:84px;border-radius:22px;font-size:42px;font-weight:800;background:var(--soft);color:var(--ink);box-shadow:0 5px 0 var(--line)}
 .shake{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
@@ -164,7 +170,7 @@ const today=()=>ds(new Date());
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
 const KEY='mathkosmos.v1';
 
-function fresh(){return{lang:/^(uk|ru)/i.test(navigator.language||'')?'uk':'he',snd:1,stars:0,best:{},lvl:{},facts:{},miss:[],race:0,day:'',streak:0}}
+function fresh(){return{book:0,lang:/^(uk|ru)/i.test(navigator.language||'')?'uk':'he',snd:1,stars:0,best:{},lvl:{},facts:{},miss:[],race:0,day:'',streak:0}}
 let S=fresh();
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -187,8 +193,17 @@ he:{title:'מסע המספרים',sub:'מתמטיקה לכיתה ג׳',hi:'של�
  fracHint:'כדי למצוא חלק, מחלקים למספר החלקים:',
  places:['האחדות','העשרות','המאות','האלפים'],digitQ:(p,n)=>`מהי ספרת ${p} במספר ${n}?`,
  after:n=>`איזה מספר בא אחרי ${n}?`,before:n=>`איזה מספר בא לפני ${n}?`,cmpQ:'בחר את הסימן המתאים:',
- fw:{2:'חצי',3:'שליש',4:'רבע',5:'חמישית',10:'עשירית'},saved:'ההתקדמות נשמרת בדפדפן הזה, במכשיר הזה.',
- names:{mult:'לוח הכפל',div:'חילוק',divr:'חילוק עם שארית',mul2:'כפל במספר חד־ספרתי',add:'חיבור וחיסור',order:'סדר פעולות חשבון',frac:'שברים',num:'מספרים עד 10,000',word:'בעיות מילוליות'}},
+ fw:{2:'חצי',3:'שליש',4:'רבע',5:'חמישית',10:'עשירית'},triA:['משולש ישר זווית','משולש חד זווית','משולש קהה זווית'],triS:['משולש שווה צלעות','משולש שווה שוקיים','משולש שונה צלעות'],
+ triQa:'איזה משולש זה לפי הזוויות?',triQs:'איזה משולש זה לפי הצלעות?',cm:'ס״מ',
+ triHa:'ישר זווית – יש בו זווית ישרה (90°, כמו פינה של דף). קהה זווית – יש בו זווית גדולה מזווית ישרה. חד זווית – כל הזוויות קטנות מזווית ישרה.',
+ triHs:'שווה צלעות – כל שלוש הצלעות שוות. שווה שוקיים – שתי צלעות שוות. שונה צלעות – אין צלעות שוות.',
+ clockQ:'מה השעה?',clockH:'המחוג הקצר מראה שעות, המחוג הארוך מראה דקות. מכל מספר על השעון למספר הבא עוברות 5 דקות.',
+ dur:(a,b)=>`השיעור התחיל ב־${a} ונגמר ב־${b}. כמה דקות נמשך השיעור?`,durH:'סופרים כמה דקות עוברות מההתחלה עד הסוף:',
+ endQ:(a,n)=>`הטיול התחיל ב־${a} ונמשך ${n} דקות. באיזו שעה הסתיים הטיול?`,endH:'מוסיפים את הדקות. 60 דקות = שעה אחת.',
+ conv:[n=>`כמה דקות יש ב־${n} שעות?`,()=>'כמה דקות יש בחצי שעה?',()=>'כמה דקות יש ברבע שעה?',()=>'כמה דקות יש בשעה וחצי?',n=>`${n} דקות הן כמה שעות?`],convH:'בשעה אחת יש 60 דקות.',
+ book:'ספר 10',all:'כל הנושאים',
+ saved:'ההתקדמות נשמרת בדפדפן הזה, במכשיר הזה.',
+ names:{mult:'לוח הכפל',div:'חילוק',divr:'חילוק עם שארית',mul2:'כפל במספר חד־ספרתי',add:'חיבור וחיסור',order:'סדר פעולות חשבון',frac:'שברים',num:'מספרים עד 10,000',word:'בעיות מילוליות',tri:'משולשים',time:'מדידת זמן'}},
 uk:{title:'Подорож числами',sub:'Математика для 3 класу',hi:'Привіт! На яку планету летимо сьогодні?',lvl:'Рівень',
  streak:n=>`${n} ${pl(n,'день','дні','днів')} поспіль`,toNext:n=>`Ще ${n} ★ до нового звання`,
  ranks:['Кадет','Пілот','Штурман','Капітан','Командир','Зоряний адмірал'],
@@ -205,8 +220,17 @@ uk:{title:'Подорож числами',sub:'Математика для 3 к�
  fracHint:'Щоб знайти частину, ділимо на кількість частин:',
  places:['одиниць','десятків','сотень','тисяч'],digitQ:(p,n)=>`Яка цифра стоїть у розряді ${p} у числі ${n}?`,
  after:n=>`Яке число йде після ${n}?`,before:n=>`Яке число стоїть перед ${n}?`,cmpQ:'Обери правильний знак:',
- fw:{2:'половина',3:'третина',4:'чверть',5:'п’ята частина',10:'десята частина'},saved:'Прогрес зберігається в цьому браузері на цьому пристрої.',
- names:{mult:'Таблиця множення',div:'Ділення',divr:'Ділення з остачею',mul2:'Множення на одноцифрове',add:'Додавання й віднімання',order:'Порядок дій',frac:'Дроби',num:'Числа до 10 000',word:'Задачі'}}
+ fw:{2:'половина',3:'третина',4:'чверть',5:'п’ята частина',10:'десята частина'},triA:['Прямокутний','Гострокутний','Тупокутний'],triS:['Рівносторонній','Рівнобедрений','Різносторонній'],
+ triQa:'Який це трикутник за кутами?',triQs:'Який це трикутник за сторонами?',cm:'см',
+ triHa:'Прямокутний — має прямий кут (90°, як кут аркуша). Тупокутний — має кут, більший за прямий. Гострокутний — усі кути менші за прямий.',
+ triHs:'Рівносторонній — усі три сторони рівні. Рівнобедрений — дві сторони рівні. Різносторонній — жодні дві сторони не рівні.',
+ clockQ:'Котра година?',clockH:'Коротка стрілка показує години, довга — хвилини. Від однієї цифри на циферблаті до наступної — 5 хвилин.',
+ dur:(a,b)=>`Урок почався о ${a} і закінчився о ${b}. Скільки хвилин тривав урок?`,durH:'Рахуємо, скільки хвилин минуло від початку до кінця:',
+ endQ:(a,n)=>`Екскурсія почалася о ${a} і тривала ${n} хв. О котрій годині вона закінчилася?`,endH:'Додаємо хвилини. 60 хвилин = 1 година.',
+ conv:[n=>`Скільки хвилин у ${n} годинах?`,()=>'Скільки хвилин у пів години?',()=>'Скільки хвилин у чверті години?',()=>'Скільки хвилин у півтори години?',n=>`${n} хвилин — це скільки годин?`],convH:'В одній годині 60 хвилин.',
+ book:'Зошит 10',all:'Усі теми',
+ saved:'Прогрес зберігається в цьому браузері на цьому пристрої.',
+ names:{mult:'Таблиця множення',div:'Ділення',divr:'Ділення з остачею',mul2:'Множення на одноцифрове',add:'Додавання й віднімання',order:'Порядок дій',frac:'Дроби',num:'Числа до 10 000',word:'Задачі',tri:'Трикутники',time:'Вимірювання часу'}}
 };
 let L=T[S.lang]||T.he;
 const F=n=>Number(n).toLocaleString(S.lang=='he'?'he-IL':'uk-UA');
@@ -315,12 +339,17 @@ mul2:{col:'#ff5a5f',ex:()=>M('34 · 6'),
     if(b>=10)return{r:b==10?L.x10:L.x100,st:[`${F(a)} · ${b} = ${F(v)}`]};
     const s=String(a),parts=s.split('').map((d,i)=>+d*10**(s.length-1-i)).filter(x=>x);
     return{r:L.split,st:[`${F(a)} · ${b} = ${parts.map(x=>`${x} · ${b}`).join(' + ')}`,`${parts.map(x=>F(x*b)).join(' + ')} = ${F(v)}`]}}},
-add:{col:'#ffc83a',ex:()=>M('4356 + 1278'),
-  gen:l=>{const o=Math.random()<.5?'-':'+';let a,b;
-    if(l==1){a=r(100,999);b=r(100,999)}
-    else if(l==2){a=r(1000,9000);b=r(100,999)}
-    else{a=r(1000,8999);b=r(1000,o=='+'?10000-a:9999)}
-    if(o=='-'&&a<b)[a,b]=[b,a];
+add:{col:'#ffc83a',ex:()=>M('356 + 278'),
+  /* за зошитом ספר 10: у межах 1 000, на рівнях 2–3 — обов'язково з המרה */
+  gen:l=>{const o=Math.random()<.5?'-':'+';let a,b,n=0;
+    const dg=(x,i)=>Math.floor(x/10**i)%10;
+    const reg=(a,b)=>[0,1].filter(i=>o=='+'?dg(a,i)+dg(b,i)>=10:dg(a,i)<dg(b,i)).length;
+    do{if(l==1){a=r(20,500);b=r(10,400)}
+      else if(l==2){a=r(100,899);b=r(11,99)}
+      else{a=r(150,899);b=r(101,o=='+'?1000-a:899)}
+      if(o=='-'&&a<b)[a,b]=[b,a];
+      if(o=='+'&&a+b>1000)continue;
+      if(l==1||reg(a,b)>=(l==3?2:1))break}while(++n<200);
     return{a,b,o}},
   text:p=>`<div class="col" dir="ltr"><span></span><span>${p.a}</span><span>${p.o=='+'?'+':'−'}</span><span>${p.b}</span></div><div class="ansrow">${SL(0)}</div>`,
   ans:p=>p.o=='+'?p.a+p.b:p.a-p.b,
@@ -364,12 +393,69 @@ num:{col:'#60a5fa',ex:()=>M('4309 ? 4390'),kind:p=>p.k==0?'choice':'num',
     if(p.k==1){const s=String(p.a);return{st:[`${F(p.a)} → ${s[s.length-1-p.pos]}`]}}
     if(p.k==2)return{st:[`= ${F(p.a)}`]};
     return{st:[`${F(p.a)} ${p.dir>0?'+':'−'} 1 = ${F(p.a+p.dir)}`]}}},
+/* трикутники: за кутами (частина א) і за сторонами (частина ב) */
+tri:{col:'#f97316',kind:'choice',ex:()=>M('△'),
+  gen:l=>{const m=l==1?0:r(0,1),t=r(0,2);let P,ri=-1,len=[];
+    if(m==0){let ang;
+      if(t==0){const x=r(30,60);ang=[90,x,90-x]}
+      else if(t==1){let a,b,c;do{a=r(50,75);b=r(50,75);c=180-a-b}while(c<45||c>78);ang=[a,b,c]}
+      else{const o=r(110,140),x=r(18,180-o-18);ang=[o,x,180-o-x]}
+      ang=shuf(ang);ri=ang.indexOf(90);
+      const[al,be,ga]=ang.map(x=>x*Math.PI/180),b=Math.sin(be)/Math.sin(ga);
+      P=[[0,0],[1,0],[b*Math.cos(al),b*Math.sin(al)]]}
+    else{
+      if(t==0){const x=r(3,9);len=[x,x,x]}
+      else if(t==1){const g=r(4,9);let bs;do{bs=r(3,2*g-2)}while(bs==g);len=[g,g,bs]}
+      else{let a,b,c;do{a=r(3,9);b=r(3,9);c=r(3,12)}while(a==b||b==c||a==c||c>=a+b||a>=b+c||b>=a+c);len=[a,b,c]}
+      const[a,b,c]=len,x=(b*b+c*c-a*a)/(2*c);P=[[0,0],[c,0],[x,Math.sqrt(b*b-x*x)]]}
+    if(Math.random()<.5)P=P.map(([x,y])=>[-x,y]);
+    const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys),k=Math.min(200/w,140/h);
+    const ox=(260-w*k)/2-Math.min(...xs)*k,oy=(190-h*k)/2+Math.max(...ys)*k;
+    const pts=P.flatMap(([x,y])=>[Math.round(ox+x*k),Math.round(oy-y*k)]);
+    return{m,t,ri,pts,len}},
+  choices:p=>(p.m?L.triS:L.triA).map((x,i)=>[(p.m?'s':'a')+i,x]),
+  label:(a,p)=>(p.m?L.triS:L.triA)[+a.slice(1)],
+  text:p=>{const q=p.pts,V=[[q[0],q[1]],[q[2],q[3]],[q[4],q[5]]],cx=(q[0]+q[2]+q[4])/3,cy=(q[1]+q[3]+q[5])/3;let ex='';
+    if(p.ri>=0){const v=V[p.ri],u=[V[(p.ri+1)%3],V[(p.ri+2)%3]].map(o=>{const dx=o[0]-v[0],dy=o[1]-v[1],d=Math.hypot(dx,dy);return[dx/d*18,dy/d*18]});
+      ex=`<path d="M${v[0]+u[0][0]} ${v[1]+u[0][1]} L${v[0]+u[0][0]+u[1][0]} ${v[1]+u[0][1]+u[1][1]} L${v[0]+u[1][0]} ${v[1]+u[1][1]}" fill="none" stroke="currentColor" stroke-width="3"/>`}
+    if(p.m){/* сторони: a=BC, b=CA, c=AB → вершини (1,2),(2,0),(0,1) */
+      ex+=[[1,2],[2,0],[0,1]].map(([i,j],n)=>{let mx=(V[i][0]+V[j][0])/2,my=(V[i][1]+V[j][1])/2;const dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy)||1;mx+=dx/d*20;my+=dy/d*20;
+        return`<text x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="700" fill="currentColor">${p.len[n]}</text>`}).join('')}
+    return`<div class="hint">${p.m?L.triQs:L.triQa}</div><svg class="tri" viewBox="-20 -20 300 230" aria-hidden="true"><polygon points="${q.join(' ')}" fill="#f9731633" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>${ex}</svg>${p.m?`<div class="fw">${L.cm}</div>`:''}`},
+  ans:p=>(p.m?'s':'a')+p.t,
+  exp:p=>({r:p.m?L.triHs:L.triHa,st:[p.m?p.len.join(' , '):(p.m?L.triS:L.triA)[p.t]]})},
+/* вимірювання часу, частина ב */
+time:{col:'#0ea5e9',ex:()=>M('8:30'),kind:p=>p.k==0||p.k==3?'qr':'num',
+  gen:l=>{const k=l==1?pick([0,0,2]):r(0,3);
+    if(k==0)return{k,h:r(1,12),m:l==1?pick([0,30]):l==2?5*r(0,11):r(0,59)};
+    if(k==2){const c=l==1?r(1,3):r(0,4);return{k,c,n:c==0?r(2,5):c==4?r(2,4):0}}
+    const s=60*r(7,10)+5*r(0,9),n=l==1?10*r(1,5):5*r(2,k==1?20:18);return{k,s,n}},
+  text:p=>{const tm=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
+    if(p.k==0)return`<div class="hint">${L.clockQ}</div><div class="clk">${clock(p.h,p.m)}</div>`+M(`${SL(0)} : ${SL(1)}`);
+    if(p.k==1)return`<div class="wq">${L.dur(M(tm(p.s)),M(tm(p.s+p.n)))}</div>`;
+    if(p.k==2)return`<div class="wq">${L.conv[p.c](p.c==4?p.n*60:p.n)}</div>`;
+    return`<div class="wq">${L.endQ(M(tm(p.s)),p.n)}</div>`+M(`${SL(0)} : ${SL(1)}`)},
+  ans:p=>p.k==0?[p.h,p.m]:p.k==1?p.n:p.k==2?[p.n*60,30,15,90,p.n][p.c]:[Math.floor((p.s+p.n)/60),(p.s+p.n)%60],
+  show:a=>`${a[0]}:${String(a[1]).padStart(2,'0')}`,
+  exp:p=>{const tm=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
+    if(p.k==0)return{r:L.clockH,st:[tm(p.h*60+p.m)]};
+    if(p.k==1)return{r:L.durH,st:[`${tm(p.s)} → ${tm(p.s+p.n)} = ${p.n}`]};
+    if(p.k==2)return{r:L.convH,st:[[`${p.n} · 60 = ${p.n*60}`,'60 : 2 = 30','60 : 4 = 15','60 + 30 = 90',`${p.n*60} : 60 = ${p.n}`][p.c]]};
+    return{r:L.endH,st:[`${tm(p.s)} + ${p.n} = ${tm(p.s+p.n)}`]}}},
 word:{col:'#2dd4bf',ex:()=>M('25 ₪ + 13 ₪'),
   gen:l=>{const k=r(0,W.length-1);return{k,n:W[k].g(l)}},
   text:p=>`<div class="wq">${W[p.k][S.lang](...p.n)}</div>`,
   ans:p=>W[p.k].a(...p.n),exp:p=>({st:[W[p.k].e(...p.n)]})}
 };
-const TP=['mult','div','divr','mul2','add','order','frac','num','word'];
+const TP=['mult','div','divr','mul2','add','order','frac','num','word','tri','time'];
+const B10=['order','divr','add','num','tri','time'];
+function clock(h,m){let s='<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#1b2a5a" stroke-width="6"/>';
+  for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?84:78;s+=`<line x1="${100+Math.sin(a)*r1}" y1="${100-Math.cos(a)*r1}" x2="${100+Math.sin(a)*88}" y2="${100-Math.cos(a)*88}" stroke="#1b2a5a" stroke-width="${i%5?1.5:3}"/>`}
+  for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${100+Math.sin(a)*64}" y="${100-Math.cos(a)*64}" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#1b2a5a">${i}</text>`}
+  const ha=((h%12)+m/60)*30*Math.PI/180,ma=m*6*Math.PI/180;
+  s+=`<line x1="100" y1="100" x2="${100+Math.sin(ha)*44}" y2="${100-Math.cos(ha)*44}" stroke="#ff5a5f" stroke-width="8" stroke-linecap="round"/>`;
+  s+=`<line x1="100" y1="100" x2="${100+Math.sin(ma)*74}" y2="${100-Math.cos(ma)*74}" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>`;
+  return s+'<circle cx="100" cy="100" r="6" fill="#1b2a5a"/></svg>'}
 const kindOf=(d,p)=>typeof d.kind=='function'?d.kind(p):d.kind||'num';
 
 /* ---------- перевірка збереженого прогресу ---------- */
@@ -385,6 +471,7 @@ function clean(){
   S.best=best;S.lvl=lvl;
   const facts={};if(S.facts&&typeof S.facts=='object')for(const[k,f]of Object.entries(S.facts))if(/^\d+x\d+$/.test(k)&&f)facts[k]={s:n(f.s,0,5,0),e:f.e?1:0};
   S.facts=facts;
+  S.book=S.book?1:0;
   S.miss=Array.isArray(S.miss)?S.miss.filter(m=>m&&TP.includes(m.t)&&okP(m.p)&&(m.t!='word'||W[m.p.k])).slice(-40):[]}
 clean();
 
@@ -431,9 +518,10 @@ function home(){
   put(app,`<section class="hero"><div class="bot">${bot('happy',rk)}</div><div class="bubble"><p>${L.hi}</p>
     <div class="chips"><span class="chip">★ ${S.stars}</span><span class="chip">${L.ranks[rk]}</span>${live?`<span class="chip">${L.streak(S.streak)}</span>`:''}${S.race?`<span class="chip">${L.record}: ${S.race}</span>`:''}</div>
     ${nx?`<div class="prog">${L.toNext(nx-S.stars)}<i><b style="width:${Math.round((S.stars-RK[rk])/(nx-RK[rk])*100)}%"></b></i></div>`:''}</div></section>
+  <div class="filt" role="group"><button data-act="book" data-b="0" aria-pressed="${!S.book}">${L.all}</button><button data-act="book" data-b="1" aria-pressed="${!!S.book}">${L.book}</button></div>
   <section class="grid">
     ${S.miss.length?`<button class="pl hot" data-go="miss">${planet('#ff8a3d',1)}<b>${L.miss}</b><span class="ex">${L.missN(S.miss.length)}</span></button>`:''}
-    ${TP.map((t,i)=>`<button class="pl" data-go="${t}">${planet(D[t].col,i)}<b>${L.names[t]}</b><span class="ex">${D[t].ex()}</span><span class="st">${starRow(S.best[t]||0)}</span><span class="lv">${L.lvl} ${S.lvl[t]||1}</span></button>`).join('')}
+    ${(S.book?B10:TP).map((t,i)=>`<button class="pl" data-go="${t}">${planet(D[t].col,i)}<b>${L.names[t]}</b><span class="ex">${D[t].ex()}</span><span class="st">${starRow(S.best[t]||0)}</span><span class="lv">${L.lvl} ${S.lvl[t]||1}</span></button>`).join('')}
     <button class="pl hot" data-go="race">${planet('#ffffff',0)}<b>${L.race}</b><span class="ex">${L.record}: ${S.race||0}</span></button>
   </section>
   <section class="mapbox"><h2>${L.map}</h2><p>${L.mapNote}</p>${map()}</section>
@@ -462,14 +550,14 @@ function newQ(){
 
 function play(){
   view=play;const q=G.cur,d=D[q.t],k=kindOf(d,q.p),race=G.mode=='race';
-  let txt=d.text(q.p);if(!txt.includes('slot'))txt+=`<div class="ansrow">${SL(0)}</div>`;
+  let txt=d.text(q.p);if(!txt.includes('slot')&&k!='choice')txt+=`<div class="ansrow">${SL(0)}</div>`;
   const dots=race?'':Array.from({length:G.n},(_,i)=>`<i class="${G.marks[i]===1?'on':G.marks[i]===0?'no':''}"></i>`).join('');
   put(app,`<div class="top"><button class="x" data-act="home" aria-label="${L.quit}">✕</button>
     ${race?`<div class="timer"><i id="tbar"></i></div><b class="cnt">${G.ok}</b>`
     :`<div class="track">${dots}<span class="goal" style="background:${D[q.t].col}"></span><span class="rocket" style="inset-inline-start:${G.i/G.n*92}%">${rocket()}</span></div><b class="cnt">${G.i+1}/${G.n}</b>`}</div>
   <div class="card" id="pc"><div class="tag">${race?L.race:L.names[q.t]+' · '+L.lvl+' '+(S.lvl[q.t]||1)}</div>
     <div class="q" id="q">${txt}</div><div class="fb" id="fb"></div>
-    ${k=='choice'?`<div class="choices" dir="ltr">${d.choices(q.p).map(c=>`<button data-ch="${c}">${c}</button>`).join('')}</div>`
+    ${k=='choice'?`<div class="choices${q.t=='tri'?' w':''}"${q.t=='tri'?'':' dir="ltr"'}>${d.choices(q.p).map(c=>Array.isArray(c)?c:[c,c]).map(([v,t])=>`<button data-ch="${v}">${t}</button>`).join('')}</div>`
     :`<div class="pad" dir="ltr">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="b" aria-label="⌫">⌫</button><button data-k="0">0</button>${race?'<span></span>':'<button data-k="ok" class="go" aria-label="✓">✓</button>'}</div>`}
   </div>`);
   if(race)drawTimer();
@@ -495,7 +583,7 @@ function key(k){
   paint();
   if(G.mode=='race')raceCheck()}
 
-function ansText(q){const a=D[q.t].ans(q.p);return Array.isArray(a)?`${a[0]} (${L.rem} ${a[1]})`:typeof a=='number'?F(a):a}
+function ansText(q){const d=D[q.t],a=d.ans(q.p);if(d.label)return d.label(a,q.p);if(d.show&&Array.isArray(a))return d.show(a);return Array.isArray(a)?`${a[0]} (${L.rem} ${a[1]})`:typeof a=='number'?F(a):a}
 
 function check(){
   const q=G.cur,d=D[q.t],k=kindOf(d,q.p),a=d.ans(q.p);let ok;
@@ -575,6 +663,7 @@ document.addEventListener('click',e=>{
   if(act=='again')return start(lastAgain||'mult');
   if(act=='go')return startRace();
   if(act=='lang'){if(T[l]){S.lang=l;save();applyLang();view()}return}
+  if(act=='book'){S.book=+b.dataset.b?1:0;save();return home()}
   if(act=='snd'){S.snd=S.snd?0:1;save();hdr()}});
 document.addEventListener('keydown',e=>{
   if(!G||view!==play)return;

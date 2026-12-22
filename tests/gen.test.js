@@ -1,0 +1,39 @@
+const fs=require('fs');
+const html=fs.readFileSync(require('path').join(__dirname,'../public/index.html'),'utf8');
+let js=html.split('<script>\n')[1].split('</script>')[0];
+js=js.replace('applyLang();home();','globalThis.__t={D,TP,W,ord,S,T,kindOf,setLang:l=>{S.lang=l;L=T[l]}};');
+const el=()=>({set innerHTML(v){},textContent:'',setAttribute(){},classList:{toggle(){},add(){},remove(){}},querySelector(){return null}});
+globalThis.document={getElementById:el,querySelectorAll:()=>[],documentElement:el(),addEventListener(){}};
+globalThis.localStorage={getItem:()=>null,setItem(){}};
+globalThis.navigator={language:'he'};
+eval(js);
+const {D,TP,ord,setLang,kindOf}=globalThis.__t;
+const errs=[];const stat={};
+for(const lang of ['he','uk']){setLang(lang);
+for(const t of TP)for(let l=1;l<=3;l++)for(let i=0;i<3000;i++){
+  const d=D[t],p=d.gen(l),a=d.ans(p),k=kindOf(d,p);const key=t+l;
+  const bad=m=>{if(errs.length<30)errs.push(`${lang} ${t} L${l} ${m} ${JSON.stringify(p)} ans=${JSON.stringify(a)}`)};
+  let txt,e;try{txt=d.text(p);e=d.exp(p)}catch(x){bad('THROW '+x.message);continue}
+  if(/undefined|NaN|null/.test(txt))bad('text has undefined/NaN: '+txt.slice(0,120));
+  if(e.st.some(s=>/undefined|NaN/.test(s))||(e.r&&/undefined/.test(e.r)))bad('exp undefined');
+  const vals=Array.isArray(a)?a:[a];
+  if(k!=='choice')for(const v of vals){if(!Number.isInteger(v)||v<0)bad('non-int/neg answer');if(v>10000)bad('>10000')}
+  // explanation's final number must equal the answer
+  if(k==='num'&&!(t=='num'&&p.k==1)){const ok=e.st.some(x=>{const m=x.replace(/[\u00a0\u202f,\s]/g,'').match(/=(\d+)\)?$/);return m&&+m[1]===a});if(!ok)bad('no step = answer: '+e.st.join(' ; '))}
+  if(t=='divr'){const n=p.d*p.q+p.r;if(n>99)bad('divr >99');if(p.r>=p.d||p.r<1)bad('rem range');if(p.d>9)bad('divisor >9')}
+  if(t=='add'&&(p.a>1000||p.b>1000||(p.o=='+'&&p.a+p.b>1000)))bad('add >1000');
+  if(t=='time'&&(p.k==0||p.k==3)){if(a[0]<1||a[0]>12||a[1]<0||a[1]>59)bad('bad time')}
+  if(t=='tri'){const c=d.choices(p).map(x=>x[0]);if(!c.includes(a))bad('answer not in choices');if(/undefined|NaN/.test(d.label(a,p)))bad('label')}
+  if(t=='frac'&&p.w%p.d)bad('frac not whole');
+  if(t=='num'&&p.k==1){const s=String(p.a);if(+s[s.length-1-p.pos]!==a)bad('digit')}
+  if(t=='order'&&ord(p).v<0)bad('order neg');
+  stat[key]=stat[key]||{min:1e9,max:-1};for(const v of vals)if(typeof v=='number'){stat[key].min=Math.min(stat[key].min,v);stat[key].max=Math.max(stat[key].max,v)}
+}}
+console.log('ERRORS:',errs.length);errs.forEach(x=>console.log(x));
+console.log(Object.entries(stat).map(([k,v])=>`${k}:${v.min}-${v.max}`).join('  '));
+// samples for eyeballing
+setLang('he');const strip=s=>s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+for(const t of TP){const p=D[t].gen(2);console.log(t,'|',strip(D[t].text(p)),'| ans',JSON.stringify(D[t].ans(p)),'|',D[t].exp(p).st.join(' ; '))}
+setLang('uk');for(const i of [0,2,5,9]){const p={k:i,n:globalThis.__t.W[i].g(2)};console.log('uk word|',strip(D.word.text(p)),'| ans',D.word.ans(p))}
+
+if(errs.length)process.exit(1);
