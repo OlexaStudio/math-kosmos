@@ -1,7 +1,7 @@
 const fs=require('fs');
 const html=fs.readFileSync(require('path').join(__dirname,'../public/index.html'),'utf8');
 let js=html.split('<script>\n')[1].split('</script>')[0];
-js=js.replace('applyLang();boot();','globalThis.__t={merge,HEROES,D,TP,W,ord,S,T,kindOf,setLang:l=>{S.lang=l;L=T[l]}};');
+js=js.replace('applyLang();boot();','globalThis.__t={merge,clean,gifts,offer,PALL,HEROES,D,TP,W,ord,S,T,kindOf,setLang:l=>{S.lang=l;L=T[l]}};');
 const el=()=>({set innerHTML(v){},textContent:'',setAttribute(){},classList:{toggle(){},add(){},remove(){}},querySelector(){return null}});
 globalThis.document={getElementById:el,querySelectorAll:()=>[],documentElement:el(),addEventListener(){}};
 globalThis.localStorage={getItem:()=>null,setItem(){}};
@@ -9,6 +9,16 @@ globalThis.navigator={language:'he'};globalThis.addEventListener=()=>{};
 eval(js);
 const {D,TP,ord,setLang,kindOf}=globalThis.__t;
 const errs=[];const stat={};
+/* призи: 5 зірок = один, без повторів, чужі дані відкидаються, злиття двох пристроїв нічого не губить */
+{const {S,clean,gifts,offer,PALL,merge,T}=globalThis.__t,bad=(m,x)=>errs.push('prizes '+m+' '+JSON.stringify(x));
+  S.stars=4;clean();if(gifts()!==0)bad('рано',gifts());
+  S.stars=5000;clean();let k=0;while(gifts()&&k<99){const o=offer();if(!o.length||new Set(o).size!=o.length||o.some(x=>S.got.includes(x)))bad('пропозиція',o);if(k==0&&new Set(o.map(x=>x[0])).size!=3)bad('три різні полиці',o);S.got.push(o[k++%o.length])}
+  if(k!=24||new Set(S.got).size!=PALL.length||offer().length)bad('усі 24',k);
+  Object.assign(S,{stars:0,got:['h0','h0','zz','__proto__',7,null],wear:{h:'h1',t:'h0',p:'<b>'}});clean();if(JSON.stringify([S.got,S.wear])!='[["h0"],{}]'||gifts()!==0)bad('чистка',[S.got,S.wear]);
+  S.got='x';S.wear=null;clean();if(S.got.length||gifts()!==0)bad('чистка2',S.got);
+  const m=merge({stars:9,got:['h0'],wear:{h:'h0'},facts:{}},{stars:11,got:['t0'],wear:{t:'t0'},facts:{}});if(m.got.length!=2||m.wear.h!='h0'||m.wear.t!='t0')bad('злиття',m);
+  if(merge({stars:9,facts:{}},{stars:5,facts:{}}).got.length)bad('старий стан',0);
+  for(const l of['he','uk'])for(const q of'htp')if(new Set(T[l].prize[q]).size!=8)bad('назви',l+q)}
 for(const lang of ['he','uk']){setLang(lang);
 for(const t of TP)for(let l=1;l<=3;l++)for(let i=0;i<3000;i++){
   const d=D[t],p=d.gen(l),a=d.ans(p),k=kindOf(d,p);const key=t+l;

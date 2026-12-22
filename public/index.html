@@ -150,6 +150,15 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
 .wr b{display:block;font-size:16px;color:var(--mute)}
 .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px}
 .btns button+button{background:var(--soft);color:var(--ink)}
+.bot svg{overflow:visible}
+.gift{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:22px;padding:12px 18px;margin:0 0 16px;background:var(--card);color:var(--ink);text-align:start;font-size:16px;box-shadow:0 6px 0 #0002}
+.gift b{display:block;font-size:19px;line-height:1.2}.gi{font-size:38px;line-height:1}
+.gift.hot{background:var(--sun);color:#3a2a00}.gift.hot .gi{animation:sh 1s 3}
+.end .gift{max-width:360px;margin:12px auto}
+.pz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 14px}.pz.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.pz button,.off{border:4px solid transparent;border-radius:18px;padding:8px 4px;min-height:92px;background:var(--soft);color:var(--ink);font-size:14px;font-weight:700;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.pz span{font-size:38px;line-height:1.1}.pz.three span{font-size:56px}.pz button[aria-pressed=true]{border-color:var(--sun)}
+.off span{filter:grayscale(1);opacity:.28}.end h3{margin:12px 0 0;font-size:18px;text-align:start}
 .who{max-width:680px;margin:14px auto;text-align:center}
 .who h2{margin:0 0 14px;font-size:clamp(26px,6vw,38px);line-height:1.15}
 .ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,170px));justify-content:center;gap:12px}
@@ -210,7 +219,7 @@ const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
 const KEY='mathkosmos.v1';
 
 const HEROES=['robot','dragon','octo','fox'];
-function fresh(){return{hero:'robot',book:0,lang:/^(uk|ru)/i.test(navigator.language||'')?'uk':'he',snd:1,stars:0,best:{},lvl:{},facts:{},miss:[],race:0,day:'',streak:0}}
+function fresh(){return{hero:'robot',book:0,lang:/^(uk|ru)/i.test(navigator.language||'')?'uk':'he',snd:1,stars:0,best:{},lvl:{},facts:{},miss:[],race:0,day:'',streak:0,got:[],wear:{}}}
 let S=fresh();
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 /* гість — у KEY; гравець із кодом — у своєму ключі + на сервері */
@@ -230,6 +239,8 @@ he:{title:'מסע המספרים',sub:'מתמטיקה לכיתה ג׳',lvl:'רמ
  joinT:'בוחרים גיבור',nickL:'שם במשחק',nickN:'כינוי בלבד, בלי שם משפחה.',pinNew:'בוחרים קוד סודי: 4 תמונות',pinNote:'כדאי לצלם או לרשום את הקוד – איתו נכנסים גם ממכשיר אחר.',pinL:'מה הקוד הסודי שלך?',resetT:n=>`קוד חדש לשחקן ${n}`,
  keep:n=>`לקחת איתי את ההתקדמות שלי (★ ${n})`,goJoin:'יוצאים לדרך!',goNext:'המשך',del:'מחיקה',
  er:{invite:'ההזמנה כבר נוצלה או שפג תוקפה. מבקשים הזמנה חדשה.',nick:'השם צריך 2–14 אותיות או ספרות.',taken:'השם הזה כבר תפוס. בוחרים שם אחר.',pin:'בוחרים 4 תמונות.',wrong:'השם או הקוד לא נכונים. מנסים שוב.',locked:m=>`יותר מדי ניסיונות. אפשר לנסות שוב בעוד ${m} דקות.`,net:'אין חיבור. מנסים שוב.'},
+ gift:'מתנה!',gifts:'המתנות שלי',giftN:n=>n==1?'מתנה אחת מחכה לך!':`${n} מתנות מחכות לך!`,giftTo:n=>n==1?'עוד ★ אחד למתנה':`עוד ${n} ★ למתנה`,giftPick:'בוחרים מתנה אחת',giftGet:'לבחור מתנה',giftAll:'אספת את כל המתנות!',giftOn:'לוחצים על מתנה כדי ללבוש או להוריד אותה.',giftNo:'עוד לא קיבלת',
+ slots:{h:'כובעים',t:'ביד',p:'חברים'},prize:{h:['כובע קסמים','כובע מצחייה','כובע קש','כובע חוקרים','כובע בוגרים','פפיון','פרח','כתר'],t:['בלון','כדורגל','סוכרייה','עפיפון','דגל','גיטרה','טלסקופ','גביע'],p:['חתול','צב','ארנב','כלב','פרפר','פינגווין','תוכי','חד־קרן']},
  par:'להורים',savedA:'ההתקדמות נשמרת בשחקן שלך, בכל המכשירים.',
  map:'המפה של לוח הכפל',mapNote:'משבצת ירוקה – תרגיל שאתה כבר יודע. אדומה – כדאי לתרגל עוד.',
  miss:'תיקון טעויות',missN:n=>`${n} תרגילים לתיקון`,race:'מרוץ 60 שניות',record:'שיא',
@@ -266,6 +277,8 @@ uk:{title:'Подорож числами',sub:'Математика для 3 к�
  joinT:'Обери героя',nickL:'Ім’я у грі',nickN:'Лише прізвисько, без прізвища.',pinNew:'Обери таємний код: 4 картинки',pinNote:'Сфотографуй або запиши код — з ним заходять і з іншого пристрою.',pinL:'Який твій таємний код?',resetT:n=>`Новий код для гравця ${n}`,
  keep:n=>`Взяти з собою мій прогрес (★ ${n})`,goJoin:'Вирушаємо!',goNext:'Далі',del:'Стерти',
  er:{invite:'Це запрошення вже використане або застаріле. Попроси нове.',nick:'Ім’я — від 2 до 14 літер чи цифр.',taken:'Таке ім’я вже зайняте. Обери інше.',pin:'Обери 4 картинки.',wrong:'Ім’я або код не підходять. Спробуй ще раз.',locked:m=>`Забагато спроб. Спробуй знову через ${m} хв.`,net:'Немає зв’язку. Спробуй ще раз.'},
+ gift:'Подарунок!',gifts:'Мої призи',giftN:n=>`${n} ${pl(n,'подарунок чекає','подарунки чекають','подарунків чекають')} на тебе!`,giftTo:n=>`Ще ${n} ★ до подарунка`,giftPick:'Обери один подарунок',giftGet:'Обрати подарунок',giftAll:'Усі призи зібрано!',giftOn:'Натисни на приз, щоб одягти або зняти його.',giftNo:'ще не отримано',
+ slots:{h:'Шапки',t:'У руці',p:'Друзі'},prize:{h:['Циліндр','Кепка','Капелюшок','Шолом дослідника','Шапка випускника','Бантик','Квітка','Корона'],t:['Кулька','М’яч','Льодяник','Повітряний змій','Прапорець','Гітара','Телескоп','Кубок'],p:['Котик','Черепаха','Кролик','Песик','Метелик','Пінгвін','Папуга','Єдиноріг']},
  par:'Для батьків',savedA:'Прогрес зберігається у твоєму гравці, на всіх пристроях.',
  map:'Карта таблиці множення',mapNote:'Зелена клітинка — приклад, який ти вже знаєш. Червона — варто ще потренувати.',
  miss:'Робота над помилками',missN:n=>`${n} ${pl(n,'приклад','приклади','прикладів')} на повтор`,race:'Перегони 60 секунд',record:'Рекорд',
@@ -527,6 +540,15 @@ function clock(h,m){let s='<svg viewBox="0 0 200 200" aria-hidden="true"><circle
   return s+'<circle cx="100" cy="100" r="6" fill="#1b2a5a"/></svg>'}
 const kindOf=(d,p)=>typeof d.kind=='function'?d.kind(p):d.kind||'num';
 
+/* ---------- призи: кожні 5 зірок — один на вибір; зірки не витрачаються, випадковості немає ---------- */
+const PZ={h:['🎩','🧢','👒','⛑️','🎓','🎀','🌺','👑'],t:['🎈','⚽','🍭','🪁','🚩','🎸','🔭','🏆'],p:['🐈','🐢','🐇','🐕','🦋','🐧','🦜','🦄']},PSTEP=5;
+const PALL=Object.keys(PZ).flatMap(k=>PZ[k].map((_,i)=>k+i));
+const isPrize=id=>typeof id=='string'&&PALL.includes(id);
+const pic=id=>PZ[id[0]][+id[1]],pname=id=>L.prize[id[0]][+id[1]];
+const gifts=()=>Math.max(0,Math.min(PALL.length,Math.floor(S.stars/PSTEP))-S.got.length);
+/* по одному з кожної полиці; коли якась порожня — добираємо з інших */
+function offer(){const left=PALL.filter(id=>!S.got.includes(id)),a=Object.keys(PZ).map(k=>left.find(id=>id[0]==k)).filter(Boolean);return[...a,...left.filter(id=>!a.includes(id))].slice(0,3)}
+
 /* ---------- перевірка збереженого прогресу ---------- */
 function clean(){
   const n=(v,lo,hi,d)=>{v=Math.round(+v);return Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):d};
@@ -540,6 +562,8 @@ function clean(){
   S.best=best;S.lvl=lvl;
   const facts={};if(S.facts&&typeof S.facts=='object')for(const[k,f]of Object.entries(S.facts))if(/^\d+x\d+$/.test(k)&&f)facts[k]={s:n(f.s,0,5,0),e:f.e?1:0};
   S.facts=facts;
+  S.got=Array.isArray(S.got)?[...new Set(S.got.filter(isPrize))]:[];
+  const w=S.wear&&typeof S.wear=='object'?S.wear:{};S.wear={};for(const k in PZ)if(S.got.includes(w[k])&&w[k][0]==k)S.wear[k]=w[k];
   S.book=S.book?1:0;if(!HEROES.includes(S.hero))S.hero='robot';
   S.miss=Array.isArray(S.miss)?S.miss.filter(m=>m&&TP.includes(m.t)&&okP(m.p)&&(m.t!='word'||W[m.p.k])).slice(-40):[]}
 clean();
@@ -547,7 +571,10 @@ clean();
 /* ---------- малюнки ---------- */
 const RK=[0,10,30,60,100,160];
 const rankOf=()=>{let i=0;RK.forEach((v,j)=>{if(S.stars>=v)i=j});return i};
-const bot=(mood,rk,h=S.hero)=>h=='robot'?robot(mood,rk):beast(h,mood,rk);
+/* призи — лише на своєму герої: коли героя передано явно, це чужа картка або вибір */
+const bot=(mood,rk,h)=>{const w=h?{}:S.wear,x=h||S.hero,k=w.h?Math.min(rk,4):rk,g=(id,a,b,z)=>id?`<text x="${a}" y="${b}" font-size="${z}" text-anchor="middle">${pic(id)}</text>`:'';
+  return(x=='robot'?robot(mood,k):beast(x,mood,k)).replace('</svg>',g(w.h,60,HATY[x],46)+g(w.t,108,mood=='happy'?84:126,34)+g(w.p,12,158,36)+'</svg>')};
+const HATY={robot:34,dragon:32,octo:28,fox:34};
 /* звірята: одна міміка, одні руки й одні нагороди за звання; різні голова, тіло й хвіст */
 function beast(h,mood,rk){
   const sad=mood=='sad',hap=mood=='happy',K='stroke="#1b2a5a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
@@ -625,6 +652,7 @@ function home(){
   put(app,`<section class="hero"><div class="bot">${bot('happy',rk)}</div><div class="bubble"><p>${H().hi}</p>
     <div class="chips"><span class="chip">★ ${S.stars}</span><span class="chip">${H().ranks[rk]}</span>${live?`<span class="chip">${L.streak(S.streak)}</span>`:''}${S.race?`<span class="chip">${L.record}: ${S.race}</span>`:''}</div>
     ${nx?`<div class="prog">${L.toNext(nx-S.stars)}<i><b style="width:${Math.round((S.stars-RK[rk])/(nx-RK[rk])*100)}%"></b></i></div>`:''}</div></section>
+  ${giftBar()}
   <div class="filt" role="group"><button data-act="book" data-b="0" aria-pressed="${!S.book}">${L.all}</button><button data-act="book" data-b="1" aria-pressed="${!!S.book}">${L.book}</button></div>
   <section class="grid">
     ${S.miss.length?`<button class="pl hot" data-go="miss">${planet('#ff8a3d',1)}<b>${L.miss}</b><span class="ex">${L.missN(S.miss.length)}</span></button>`:''}
@@ -635,6 +663,20 @@ function home(){
   <div class="alt"><button data-act="hero">${L.chg}</button><button data-act="who">${L.swap}</button></div>
   <p class="note">${ACC?L.savedA:L.saved} · <a href="/parents">${L.par}</a></p>`);
   hdr()}
+
+/* скільки ще до наступного подарунка; null — усе зібрано */
+const toGift=()=>S.got.length>=PALL.length?null:Math.max(1,(S.got.length+1)*PSTEP-S.stars);
+const giftLine=()=>gifts()?L.giftN(gifts()):toGift()==null?L.giftAll:L.giftTo(toGift());
+const giftBar=()=>`<button class="gift${gifts()?' hot':''}" data-act="${gifts()?'gift':'prizes'}"><span class="gi" aria-hidden="true">🎁</span><span><b>${L.gifts}: ${S.got.length}/${PALL.length}</b>${giftLine()}</span></button>`;
+const giftEnd=()=>gifts()?`<button class="gift hot" data-act="gift"><span class="gi" aria-hidden="true">🎁</span><span><b>${L.gift}</b>${L.giftGet}</span></button>`:`<p class="ex">🎁 ${giftLine()}</p>`;
+function giftV(){stopRace();G=null;if(!gifts())return prizesV();view=giftV;
+  put(app,`<div class="card end"><div class="bot">${bot('happy',rankOf())}</div><h2>${L.giftPick}</h2>
+    <div class="pz three">${offer().map(id=>`<button data-act="take" data-p="${id}"><span aria-hidden="true">${pic(id)}</span>${pname(id)}</button>`).join('')}</div></div>`);hdr()}
+function prizesV(){stopRace();G=null;view=prizesV;
+  put(app,`<div class="card end"><div class="bot">${bot('happy',rankOf())}</div><h2>${L.gifts}: ${S.got.length}/${PALL.length}</h2>
+    ${gifts()?giftEnd():`<p class="ex">${giftLine()}</p>`}${S.got.length?`<p class="ex">${L.giftOn}</p>`:''}
+    ${Object.keys(PZ).map(k=>`<h3>${L.slots[k]}</h3><div class="pz">${PZ[k].map((_,i)=>{const id=k+i,my=S.got.includes(id);return my?`<button data-act="wear" data-p="${id}" aria-pressed="${S.wear[k]==id}"><span aria-hidden="true">${pic(id)}</span>${pname(id)}</button>`:`<div class="off" role="img" aria-label="${pname(id)}: ${L.giftNo}"><span aria-hidden="true">${pic(id)}</span></div>`}).join('')}</div>`).join('')}
+    <div class="btns"><button data-act="home">${H().home}</button></div></div>`);hdr()}
 
 function map(){let h='<div class="map" dir="ltr"><i class="mh">·</i>';
   for(let b=1;b<=10;b++)h+=`<i class="mh">${b}</i>`;
@@ -727,6 +769,7 @@ function showEnd(x){
     <div class="big">${[0,1,2].map(i=>`<span class="${i<x.st?'on':''}" style="--d:${i*.25}s">★</span>`).join('')}</div>
     <p class="sc">${L.score(x.ok,x.n)}</p>${x.up?`<p class="up">${L.up}</p>`:''}
     ${x.wrong.length?`<div class="wr"><b>${L.yourMist}</b>${x.wrong.map(q=>{const e=D[q.t].exp(q.p);return`<div class="step" dir="ltr">${e.st[e.st.length-1]}</div>`}).join('')}</div>`:''}
+    ${giftEnd()}
     <div class="btns"><button data-act="again">${L.again}</button><button data-act="home">${H().home}</button></div></div>`);
   hdr()}
 
@@ -747,7 +790,7 @@ function raceEnd(){stopRace();const n=G.ok,rec=n>(S.race||0);if(rec)S.race=n;con
   const res={n,rec,st};G=null;view=()=>showRace(res);showRace(res)}
 function showRace(x){put(app,`<div class="card end"><div class="bot">${bot('happy',rankOf())}</div><h2>${L.timeUp}</h2>
   <div class="big">${[0,1,2].map(i=>`<span class="${i<x.st?'on':''}" style="--d:${i*.25}s">★</span>`).join('')}</div>
-  <p class="sc">${L.raceRes(x.n)}</p>${x.rec?`<p class="up">${L.newRec}</p>`:''}
+  <p class="sc">${L.raceRes(x.n)}</p>${x.rec?`<p class="up">${L.newRec}</p>`:''}${giftEnd()}
   <div class="btns"><button data-act="go">${L.again}</button><button data-act="home">${H().home}</button></div></div>`);hdr()}
 
 /* ---------- гравці: вхід, герой, спільний прогрес ---------- */
@@ -763,6 +806,7 @@ function load(o){S=Object.assign(fresh(),{lang:S.lang,snd:S.snd},o);clean();appl
 function merge(a,b){const o=Object.assign({},a,b),mx=(x={},y={})=>{const z={...x};for(const k in y)z[k]=Math.max(z[k]||0,y[k]);return z};
   o.stars=Math.max(a.stars||0,b.stars||0);o.race=Math.max(a.race||0,b.race||0);o.best=mx(a.best,b.best);o.lvl=mx(a.lvl,b.lvl);
   o.facts={...a.facts};for(const k in b.facts){const x=o.facts[k];if(!x||b.facts[k].s>=x.s)o.facts[k]=b.facts[k]}
+  o.got=[...new Set([...(a.got||[]),...(b.got||[])])];o.wear={...a.wear,...b.wear};
   const seen=new Set();o.miss=[...(a.miss||[]),...(b.miss||[])].filter(m=>{const k=JSON.stringify(m);return!seen.has(k)&&seen.add(k)}).slice(-40);
   const dn=x=>{const p=String(x.day||'').split('-').map(Number);return p.length==3?p[0]*400+p[1]*32+p[2]:0},n=dn(a)>dn(b)?a:b;o.day=n.day;o.streak=dn(a)==dn(b)?Math.max(a.streak||0,b.streak||0):n.streak;return o}
 
@@ -816,7 +860,9 @@ async function send(){if(Q.wait)return;const q=Q,login=view===loginV;grab();q.er
     Q=null;enter(x.me);sfx.win();return home()}
   q.err=x.e;q.min=x.min;if(login)q.pin='';sfx.bad();view()}
 const ACT={
-  who(){who()},hero(){heroV()},
+  who(){who()},hero(){heroV()},gift(){giftV()},prizes(){prizesV()},
+  take(b){const id=b.dataset.p;if(!gifts()||!offer().includes(id))return;S.got.push(id);S.wear[id[0]]=id;save();sfx.win();prizesV();scrollTo(0,0)},
+  wear(b){const id=b.dataset.p,k=id[0];if(!S.got.includes(id))return;if(S.wear[k]==id)delete S.wear[k];else S.wear[k]=id;save();const y=scrollY;prizesV();scrollTo(0,y);const n=app.querySelector(`[data-p="${id}"]`);if(n)n.focus({preventScroll:true})},
   guest(){guest();home()},
   as(b){const p=people()[+b.dataset.i];if(!p)return;if(ACC&&ACC.id==p.id)return home();Q={nick0:p.nick,hero:p.hero,nick:'',pin:''};loginV()},
   have(){Q={nick:'',pin:''};loginV();document.getElementById('nk').focus()},
