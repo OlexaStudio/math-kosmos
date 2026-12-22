@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>להורים – מסע המספרים</title>
+<meta name="description" content="אזור להורים: הזמנת ילדים למשחק, רשימת השחקנים, קישור לקוד חדש ומחיקת שחקן.">
+<meta name="theme-color" content="#2563eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#2563eb;--deep:#1d3a99;--card:#fff;--ink:#18213f;--mute:#5b6688;--soft:#eef3ff;--line:#dbe3f7;--sun:#ffc83a;--red:#c62f36;--btn:#2563eb;--bt:#fff}
+@media (prefers-color-scheme:dark){:root{--sky:#0c1a45;--card:#16295e;--ink:#eef2ff;--mute:#a9b4d6;--soft:#213a7d;--line:#2c4488;--red:#ffb0b3;--btn:#ffc83a;--bt:#2a1f00}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--sky);color:#fff;font:16px/1.5 Rubik,"Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header,main{max-width:760px;margin:0 auto;padding:14px 16px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{margin:0;flex:1;font-size:clamp(24px,5vw,32px);line-height:1.1;font-weight:800}
+main{padding-bottom:48px}
+header a,header button{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:0;border-radius:99px;background:#ffffff26;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.seg{display:flex;background:#ffffff26;border-radius:99px}.seg button{background:none}
+.seg button[aria-pressed=true]{background:#fff;color:#1d3a99}
+.card{background:var(--card);color:var(--ink);border-radius:24px;padding:20px;margin-bottom:16px}
+.card.narrow{max-width:440px;margin-inline:auto}
+h2{margin:0 0 6px;font-size:22px;line-height:1.2}
+p{margin:0 0 12px}.mute{color:var(--mute);font-size:15px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select{width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:18px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row select{width:96px;display:block}
+.b{border:0;border-radius:14px;min-height:46px;padding:8px 16px;font-weight:700;background:var(--soft);color:var(--ink)}
+.b.go{background:var(--btn);color:var(--bt)}.b.red{color:var(--red)}
+.b.kill{background:#c62f36;color:#fff}
+.b[disabled]{opacity:.5}
+form .b{width:100%;margin-top:16px;min-height:52px;font-size:18px}
+.err{color:var(--red);font-weight:700;margin:12px 0 0}.err:empty{display:none}
+.lk{background:var(--soft);border-radius:16px;padding:12px;margin-top:12px}
+.lk code{display:block;direction:ltr;text-align:start;overflow-wrap:anywhere;font:15px/1.4 ui-monospace,Menlo,monospace;margin-bottom:8px;user-select:all}
+.lk .b{background:var(--card)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.pl{border-top:1px solid var(--line);padding:14px 0}.pl:last-child{padding-bottom:0}
+.hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.hd>span{font-size:32px;line-height:1}.hd div{flex:1}
+.hd b{display:block;font-size:19px;overflow-wrap:anywhere}
+.hd>.st{font-size:20px;font-weight:800;white-space:nowrap}
+.ask{background:var(--soft);border-radius:16px;padding:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1 id="h1"></h1><button id="out" hidden></button><a id="game" href="/"></a>
+<div class="seg" role="group" aria-label="Language"><button data-l="he">עב</button><button data-l="uk">УКР</button></div></header>
+<main id="app"></main>
+<script src="/parents.js"></script>
+</body>
+</html>

@@ -76,7 +76,7 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
 .map i.c2{background:#9be7c4;color:#0b5a3c}
 .map i.c3{background:var(--mint);color:#fff}
 .map i.cb{background:var(--coral);color:#fff}
-.note{font-size:13px;opacity:.8;text-align:center;margin-top:18px}
+.note{font-size:13px;opacity:.8;text-align:center;margin-top:18px}.note a{color:inherit;display:inline-block;padding:10px 4px}
 .top{display:flex;align-items:center;gap:12px;max-width:680px;margin:6px auto 12px}
 .x{border:0;background:#ffffff26;color:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;flex:none}
 .cnt{font-size:20px;min-width:3em;text-align:center}
@@ -230,7 +230,7 @@ he:{title:'מסע המספרים',sub:'מתמטיקה לכיתה ג׳',lvl:'רמ
  joinT:'בוחרים גיבור',nickL:'שם במשחק',nickN:'כינוי בלבד, בלי שם משפחה.',pinNew:'בוחרים קוד סודי: 4 תמונות',pinNote:'כדאי לצלם או לרשום את הקוד – איתו נכנסים גם ממכשיר אחר.',pinL:'מה הקוד הסודי שלך?',resetT:n=>`קוד חדש לשחקן ${n}`,
  keep:n=>`לקחת איתי את ההתקדמות שלי (★ ${n})`,goJoin:'יוצאים לדרך!',goNext:'המשך',del:'מחיקה',
  er:{invite:'ההזמנה כבר נוצלה או שפג תוקפה. מבקשים הזמנה חדשה.',nick:'השם צריך 2–14 אותיות או ספרות.',taken:'השם הזה כבר תפוס. בוחרים שם אחר.',pin:'בוחרים 4 תמונות.',wrong:'השם או הקוד לא נכונים. מנסים שוב.',locked:m=>`יותר מדי ניסיונות. אפשר לנסות שוב בעוד ${m} דקות.`,net:'אין חיבור. מנסים שוב.'},
- savedA:'ההתקדמות נשמרת בשחקן שלך, בכל המכשירים.',
+ par:'להורים',savedA:'ההתקדמות נשמרת בשחקן שלך, בכל המכשירים.',
  map:'המפה של לוח הכפל',mapNote:'משבצת ירוקה – תרגיל שאתה כבר יודע. אדומה – כדאי לתרגל עוד.',
  miss:'תיקון טעויות',missN:n=>`${n} תרגילים לתיקון`,race:'מרוץ 60 שניות',record:'שיא',
  good:['מצוין!','כל הכבוד!','נכון מאוד!','אלוף!','יופי!','בדיוק!'],bad:'כמעט! התשובה הנכונה:',how:'איך פותרים:',
@@ -266,7 +266,7 @@ uk:{title:'Подорож числами',sub:'Математика для 3 к�
  joinT:'Обери героя',nickL:'Ім’я у грі',nickN:'Лише прізвисько, без прізвища.',pinNew:'Обери таємний код: 4 картинки',pinNote:'Сфотографуй або запиши код — з ним заходять і з іншого пристрою.',pinL:'Який твій таємний код?',resetT:n=>`Новий код для гравця ${n}`,
  keep:n=>`Взяти з собою мій прогрес (★ ${n})`,goJoin:'Вирушаємо!',goNext:'Далі',del:'Стерти',
  er:{invite:'Це запрошення вже використане або застаріле. Попроси нове.',nick:'Ім’я — від 2 до 14 літер чи цифр.',taken:'Таке ім’я вже зайняте. Обери інше.',pin:'Обери 4 картинки.',wrong:'Ім’я або код не підходять. Спробуй ще раз.',locked:m=>`Забагато спроб. Спробуй знову через ${m} хв.`,net:'Немає зв’язку. Спробуй ще раз.'},
- savedA:'Прогрес зберігається у твоєму гравці, на всіх пристроях.',
+ par:'Для батьків',savedA:'Прогрес зберігається у твоєму гравці, на всіх пристроях.',
  map:'Карта таблиці множення',mapNote:'Зелена клітинка — приклад, який ти вже знаєш. Червона — варто ще потренувати.',
  miss:'Робота над помилками',missN:n=>`${n} ${pl(n,'приклад','приклади','прикладів')} на повтор`,race:'Перегони 60 секунд',record:'Рекорд',
  good:['Чудово!','Молодець!','Правильно!','Супер!','Так тримати!','Точно!'],bad:'Майже! Правильна відповідь:',how:'Як розв’язати:',
@@ -633,7 +633,7 @@ function home(){
   </section>
   <section class="mapbox"><h2>${L.map}</h2><p>${L.mapNote}</p>${map()}</section>
   <div class="alt"><button data-act="hero">${L.chg}</button><button data-act="who">${L.swap}</button></div>
-  <p class="note">${ACC?L.savedA:L.saved}</p>`);
+  <p class="note">${ACC?L.savedA:L.saved} · <a href="/parents">${L.par}</a></p>`);
   hdr()}
 
 function map(){let h='<div class="map" dir="ltr"><i class="mh">·</i>';

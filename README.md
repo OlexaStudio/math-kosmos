@@ -29,6 +29,7 @@
 | Де | Що |
 |---|---|
 | `public/index.html` | увесь сайт, без збірки й залежностей |
+| `public/parents.*` | розділ для батьків: запрошення й список гравців |
 | `functions/api/` | API гравців (Cloudflare Pages Functions + D1) |
 | `migrations/` | схема бази |
 | `scripts/admin.js` | запрошення й керування гравцями |
