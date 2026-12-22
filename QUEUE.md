@@ -40,7 +40,7 @@
 - API: `functions/api/[[path]].js` (Pages Functions + D1 `math-kosmos`, прив'язка `DB`), схема `migrations/`, конфіг `wrangler.toml`. Секрет `PIN_KEY` (pages secret) не змінювати: коди всіх гравців перестануть підходити.
 - Вхід: одноразове посилання `/#i=…` → герой, прізвисько, код із 4 картинок. 5 помилок = блок 15 хв, далі вдвічі довше. Імен, пошти, IP не зберігаємо.
 - Керування: `/parents`; запасний шлях `node scripts/admin.js invite 5 | reset <ім'я> | list | delete <ім'я>`; посилання пишуться в `INVITES.txt` (поза git).
-- Герої `robot dragon octo fox`: кольори — `:root[data-hero]`, тексти — `T.*.hero`, малюнки — `beast/RIDE/PLACE`, звук — `VOICE`. Нагороди за звання малюються самі.
+- Герої `chita panth badg yeti robot dragon octo fox` (перші четверо — власні персонажі, НЕ копії з ігор; новий герой = ще й список у `parent/list` та `HERO` у `parents.js`): кольори — `:root[data-hero]`, тексти — `T.*.hero`, малюнки — `beast/RIDE/PLACE`, звук — `VOICE`. Нагороди за звання малюються самі.
 - Прогрес: гість — `mathkosmos.v1`; гравець — `mathkosmos.p.<id>` + сервер із `rev`; конфлікт двох пристроїв зливає `merge()`. Імпортований прогрес гостя лежить копією в `mathkosmos.v1.taken`.
 - Тест API: `CODES=<2 локальні коди> node tests/api.test.js` проти `wrangler pages dev` (launch.json: `math-kosmos-api`; база `--persist-to` поза HDD).
 

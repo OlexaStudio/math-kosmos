@@ -20,7 +20,7 @@ uk:{title:'Для батьків',game:'До гри',out:'Вийти',
   reset:'Забули код',resetN:n=>`Посилання на новий код для «${n}». Діє 7 днів, зірки залишаться. Старий код працює, доки не створено новий.`,
   del:'Видалити',ask:n=>`Видалити «${n}»? Зірки й прогрес зникнуть назавжди.`,yes:'Так, видалити',no:'Скасувати',
   er:{wrong:'Пароль неправильний',locked:n=>`Забагато спроб. Спробуйте через ${n} хв`,weak:'Пароль слабкий: треба щонайменше 10 символів, серед них 5 різних',diff:'Паролі не збігаються',setup:'Посилання вже використане або застаріло',login:'Минув час, увійдіть ще раз',gone:'Такого гравця вже немає',net:'Немає зв’язку із сервером. Спробуйте ще раз',copy:'Не вдалося скопіювати. Виділіть посилання й скопіюйте вручну'}}};
-const HERO={robot:'🤖',dragon:'🐉',octo:'🐙',fox:'🦊'},KEY='mathkosmos.parent.lang',app=document.getElementById('app');
+const HERO={chita:'🐆',panth:'🐈‍⬛',badg:'🦡',yeti:'❄️',robot:'🤖',dragon:'🐉',octo:'🐙',fox:'🦊'},KEY='mathkosmos.parent.lang',app=document.getElementById('app');
 let lang=null;try{lang=localStorage.getItem(KEY)}catch(e){}
 if(!T[lang])lang=/^(uk|ru)/i.test(navigator.language||'')?'uk':'he';
 let L=T[lang],view=null,setup=null,data=null,made=[],reset=null,ask=null,err='',busy=false,idle=null;

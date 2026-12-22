@@ -104,7 +104,7 @@ Object.assign(POST,{
     const [p,i]=await db.batch([db.prepare("SELECT id,nick,created,updated,json_extract(state,'$.stars') AS stars,json_extract(state,'$.hero') AS hero FROM profiles ORDER BY updated DESC"),
       db.prepare('SELECT COUNT(*) AS n FROM invites WHERE used IS NULL AND profile_id IS NULL AND expires>?').bind(Date.now())]);
     /* зірки й герой приходять із пристрою дитини — беремо лише число й відоме слово */
-    return json({free:i.results[0].n,players:p.results.map(x=>({...x,stars:Math.max(0,Math.floor(Number(x.stars))||0),hero:['dragon','octo','fox'].includes(x.hero)?x.hero:'robot'}))})},
+    return json({free:i.results[0].n,players:p.results.map(x=>({...x,stars:Math.max(0,Math.floor(Number(x.stars))||0),hero:['chita','panth','badg','yeti','dragon','octo','fox'].includes(x.hero)?x.hero:'robot'}))})},
 
   async 'parent/invite'(db,b,req){if(!await parent(db,req))return no('login',401);
     const n=b.n;if(!Number.isInteger(n)||n<1||n>10)return no('n');
